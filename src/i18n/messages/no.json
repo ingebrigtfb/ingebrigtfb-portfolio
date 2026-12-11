@@ -7,12 +7,20 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "greeting": "Hei, jeg er",
-    "name": "Ingebrigt",
-    "title": "Web/App Utvikler",
-    "description": "En lidenskapelig utvikler med mål om å skape digtale løsninger som gjør en forskjell.",
-    "getInTouch": "Ta Kontakt",
-    "viewWork": "Se Mitt Arbeid"
+    "firstName": "Ingebrigt",
+    "lastName": "Furnes Bøe",
+    "role": "Utvikler & medgründer",
+    "company": "Nordcode AS",
+    "location": "Bergen, NO",
+    "available": "Ledig for nye prosjekter",
+    "statement": "Jeg bygger raske nettsider som er enkle å oppdatere —",
+    "statementAccent": "og jeg blir med videre etter lansering.",
+    "proofValue": "5/5",
+    "proofLabel": "på Google. Kundene trekker frem oppfølgingen.",
+    "primaryCta": "Start et prosjekt",
+    "secondaryCta": "Se arbeidet",
+    "scroll": "Scroll",
+    "portraitAlt": "Portrett av Ingebrigt Furnes Bøe"
   },
   "about": {
     "title": "Om",

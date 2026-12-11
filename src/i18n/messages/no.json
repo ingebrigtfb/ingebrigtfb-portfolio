@@ -47,9 +47,7 @@
     }
   },
   "work": {
-    "title": "Nylig utført",
-    "subtitle": "arbeid",
-    "description": "Mine nyeste prosjekter, der noen er i samarbeid med Nordcode AS.",
+    "description": "Et utvalg nylige prosjekter, bygget sammen med teamet i Nordcode AS.",
     "viewAll": "Se Alle Prosjekter",
     "visitWebsite": "Besøk Nettside",
     "viewDetails": "Se casen",
@@ -61,7 +59,10 @@
     "hoverHint": "Hold over for forhåndsvisning",
     "indexTitleWord": "Arbeid",
     "ctaTitle": "Har du et prosjekt i tankene?",
-    "ctaButton": "La oss prate"
+    "ctaButton": "La oss prate",
+    "sectionLabel": "Utvalgte prosjekter",
+    "headingA": "Utvalgt",
+    "headingB": "arbeid"
   },
   "services": {
     "title": "Tjenester",

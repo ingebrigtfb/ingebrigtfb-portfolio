@@ -33,7 +33,17 @@
     "subtitle": "Featured",
     "description": "My latest projects that showcase my expertise in creating exceptional digital experiences, in collaboration with my team at Nordcode AS.",
     "viewAll": "View All Projects",
-    "visitWebsite": "Visit Website"
+    "visitWebsite": "Visit Website",
+    "viewDetails": "View case study",
+    "indexTitle": "All projects",
+    "indexDescription": "Everything I have built, most with the team at Nordcode AS.",
+    "indexLabel": "Index",
+    "filterAll": "All",
+    "filterNordcode": "Nordcode",
+    "hoverHint": "Hover to preview",
+    "indexTitleWord": "Work",
+    "ctaTitle": "Have a project in mind?",
+    "ctaButton": "Let's talk"
   },
   "services": {
     "title": "Services",
@@ -44,7 +54,7 @@
       "description": "Creating responsive, interactive user interfaces with modern frameworks and best practices."
     },
     "backend": {
-      "title": "Backend Development", 
+      "title": "Backend Development",
       "description": "Building robust server-side applications, APIs, and database solutions."
     },
     "fullstack": {
@@ -86,5 +96,23 @@
     "switch": "Switch Language",
     "english": "English",
     "norwegian": "Norsk"
+  },
+  "caseStudy": {
+    "back": "All projects",
+    "challenge": "Challenge",
+    "approach": "Approach",
+    "result": "Result",
+    "stack": "Stack",
+    "visitWebsite": "Visit website",
+    "sourceCode": "Source code",
+    "builtWith": "Built with the team at Nordcode AS",
+    "nextProject": "Next project",
+    "category": "Category",
+    "ctaTitle": "Have a project in mind?",
+    "ctaButton": "Get in touch"
+  },
+  "meta": {
+    "title": "Ingebrigt Furnes Bøe – Developer at Nordcode",
+    "description": "Developer and co-founder of Nordcode AS in Bergen. I build fast, editor-friendly websites with Next.js and Sanity, with continuous follow-up after launch."
   }
-} 
+}

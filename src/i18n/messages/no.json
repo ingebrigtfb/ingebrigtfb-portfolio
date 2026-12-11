@@ -33,7 +33,17 @@
     "subtitle": "arbeid",
     "description": "Mine nyeste prosjekter, der noen er i samarbeid med Nordcode AS.",
     "viewAll": "Se Alle Prosjekter",
-    "visitWebsite": "Besøk Nettside"
+    "visitWebsite": "Besøk Nettside",
+    "viewDetails": "Se casen",
+    "indexTitle": "Alle prosjekter",
+    "indexDescription": "Alt jeg har bygget, de fleste sammen med teamet i Nordcode AS.",
+    "indexLabel": "Oversikt",
+    "filterAll": "Alle",
+    "filterNordcode": "Nordcode",
+    "hoverHint": "Hold over for forhåndsvisning",
+    "indexTitleWord": "Arbeid",
+    "ctaTitle": "Har du et prosjekt i tankene?",
+    "ctaButton": "La oss prate"
   },
   "services": {
     "title": "Tjenester",
@@ -86,5 +96,23 @@
     "switch": "Bytt Språk",
     "english": "English",
     "norwegian": "Norsk"
+  },
+  "caseStudy": {
+    "back": "Alle prosjekter",
+    "challenge": "Utfordring",
+    "approach": "Løsning",
+    "result": "Resultat",
+    "stack": "Teknologi",
+    "visitWebsite": "Besøk nettsiden",
+    "sourceCode": "Kildekode",
+    "builtWith": "Bygget sammen med teamet i Nordcode AS",
+    "nextProject": "Neste prosjekt",
+    "category": "Kategori",
+    "ctaTitle": "Har du et prosjekt i tankene?",
+    "ctaButton": "Ta kontakt"
+  },
+  "meta": {
+    "title": "Ingebrigt Furnes Bøe – Utvikler i Nordcode",
+    "description": "Utvikler og medgründer av Nordcode AS i Bergen. Jeg bygger raske nettsider som er enkle å oppdatere, med Next.js og Sanity, og følger opp etter lansering."
   }
-} 
+}

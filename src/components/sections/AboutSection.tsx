@@ -1,23 +1,23 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useEffect, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { TechnicalExpertise, About } from '@/lib/sanity'
-import { getTechnicalExpertise, getAboutContent } from '@/lib/sanity-queries'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
 }
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  aboutContent: About | null
+  technicalExpertise: TechnicalExpertise[]
+}
+
+export default function AboutSection({ aboutContent, technicalExpertise }: AboutSectionProps) {
   const t = useTranslations('about')
-  const locale = useLocale()
-  const [technicalExpertise, setTechnicalExpertise] = useState<TechnicalExpertise[]>([])
-  const [aboutContent, setAboutContent] = useState<About | null>(null)
-  const [loading, setLoading] = useState(true)
 
   const sectionRef = useRef<HTMLElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
@@ -26,29 +26,6 @@ export default function AboutSection() {
   const skillsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const [expertise, about] = await Promise.all([
-          getTechnicalExpertise(),
-          getAboutContent(locale),
-        ])
-        setTechnicalExpertise(expertise)
-        setAboutContent(about)
-      } catch (error) {
-        console.error('Error fetching about section data:', error)
-        setTechnicalExpertise([])
-        setAboutContent(null)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchData()
-  }, [locale])
-
-  useEffect(() => {
-    if (loading) return
-
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
 
@@ -137,7 +114,7 @@ export default function AboutSection() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [loading])
+  }, [])
 
   const getCategoryLabel = (category: string) => {
     switch (category) {
@@ -216,14 +193,7 @@ export default function AboutSection() {
 
               {/* Statistics */}
               <div ref={statsRef} className="grid grid-cols-2 gap-6">
-                {loading
-                  ? Array.from({ length: 4 }).map((_, i) => (
-                      <div key={i} className="animate-pulse">
-                        <div className="h-10 bg-gray-100 rounded mb-1" />
-                        <div className="h-4 bg-gray-100 rounded w-2/3" />
-                      </div>
-                    ))
-                  : stats.map((stat, index) => (
+                {stats.map((stat, index) => (
                       <div key={index} className="border-l-2 border-blue-600 pl-4">
                         <div
                           data-stat={stat.value}
@@ -245,13 +215,7 @@ export default function AboutSection() {
               <span className="text-blue-600">{t('technicalSubtitle')}</span>
             </h3>
 
-            {loading ? (
-              <div className="flex flex-wrap justify-center gap-3">
-                {Array.from({ length: 12 }).map((_, i) => (
-                  <div key={i} className="h-9 w-24 bg-gray-100 rounded-full animate-pulse" />
-                ))}
-              </div>
-            ) : technicalExpertise.length > 0 ? (
+            {technicalExpertise.length > 0 ? (
               <div className="space-y-8">
                 {technicalExpertise.map((category) => (
                   <div key={category._id}>

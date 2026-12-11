@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
+import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
 import LanguageSwitcher from './LanguageSwitcher'
 
@@ -18,7 +19,14 @@ export default function Navigation() {
   const ctaRef = useRef<HTMLAnchorElement>(null)
   const t = useTranslations('nav')
 
+  const locale = useLocale()
+  const pathname = usePathname()
+  const isHome = pathname === `/${locale}` || pathname === '/'
+  // Section links work from any page: in-page on the homepage, otherwise navigate home first
+  const sectionHref = (id: string) => `/${locale}#${id}`
+
   const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isHome) return
     e.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -147,10 +155,10 @@ export default function Navigation() {
   }, [])
 
   const navItems = [
-    { key: 'home', href: '#hero' },
-    { key: 'about', href: '#about' },
-    { key: 'work', href: '#work' },
-    { key: 'services', href: '#services' },
+    { key: 'home', section: 'hero' },
+    { key: 'about', section: 'about' },
+    { key: 'work', section: 'work' },
+    { key: 'services', section: 'services' },
   ]
 
   return (
@@ -176,7 +184,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16">
           {/* Logo with hover effect */}
           <a
-            href="#hero"
+            href={sectionHref('hero')}
             className="group relative text-lg font-semibold text-gray-900 tracking-tight"
             onClick={handleHomeClick}
           >
@@ -235,13 +243,13 @@ export default function Navigation() {
               />
 
               {navItems.map((item, index) => {
-                const sectionName = item.href.replace('#', '')
-                const isActive = activeSection === sectionName
+                const sectionName = item.section
+                const isActive = isHome && activeSection === sectionName
                 return (
                   <a
                     key={item.key}
                     ref={(el) => { navItemsRef.current[index] = el }}
-                    href={item.href}
+                    href={sectionHref(item.section)}
                     onClick={item.key === 'home' ? handleHomeClick : undefined}
                     onMouseMove={(e) => handleMouseMove(e, index)}
                     onMouseLeave={() => handleMouseLeave(index)}
@@ -268,7 +276,7 @@ export default function Navigation() {
             {/* CTA with magnetic effect */}
             <a
               ref={ctaRef}
-              href="#contact"
+              href={sectionHref('contact')}
               onMouseMove={handleCtaMouseMove}
               onMouseLeave={handleCtaMouseLeave}
               className="relative text-sm text-white bg-gray-900 px-5 py-2.5 rounded-full overflow-hidden group"
@@ -317,12 +325,12 @@ export default function Navigation() {
         >
           <div className="py-6 border-t border-gray-100">
             {navItems.map((item, index) => {
-              const sectionName = item.href.replace('#', '')
-              const isActive = activeSection === sectionName
+              const sectionName = item.section
+              const isActive = isHome && activeSection === sectionName
               return (
                 <a
                   key={item.key}
-                  href={item.href}
+                  href={sectionHref(item.section)}
                   className={`block py-3 text-2xl font-light transition-all duration-500 ${
                     isActive ? 'text-gray-900 translate-x-2' : 'text-gray-400 hover:text-gray-900 hover:translate-x-2'
                   }`}
@@ -344,7 +352,7 @@ export default function Navigation() {
             })}
 
             <a
-              href="#contact"
+              href={sectionHref('contact')}
               className="inline-block mt-6 text-sm text-white bg-gray-900 px-6 py-3 rounded-full"
               style={{
                 transitionDelay: isOpen ? '300ms' : '0ms',

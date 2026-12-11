@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Project } from '@/lib/sanity'
+import { Project, projectImageSrc } from '@/lib/sanity'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -13,14 +14,14 @@ if (typeof window !== 'undefined') {
 interface ProjectStripProps {
   project: Project
   index: number
-  onProjectClick: (project: Project) => void
+  href: string
   viewDetailsText: string
 }
 
 export default function ProjectStrip({
   project,
   index,
-  onProjectClick,
+  href,
   viewDetailsText,
 }: ProjectStripProps) {
   const stripRef = useRef<HTMLDivElement>(null)
@@ -77,26 +78,14 @@ export default function ProjectStrip({
     return () => ctx.revert()
   }, [isEven])
 
-  const getImageSrc = (): string => {
-    if (project.image?.asset) {
-      if (typeof project.image.asset === 'object' && 'url' in project.image.asset) {
-        return (project.image.asset as { url?: string }).url || '/api/placeholder/800/600'
-      }
-    }
-    if (project.title === 'Olav Solberg AS') {
-      return '/olavsolberg.png'
-    }
-    return '/api/placeholder/800/600'
-  }
-
-  const imageSrc = getImageSrc()
+  const imageSrc = projectImageSrc(project)
 
   return (
     <div
       ref={stripRef}
-      className="group relative py-12 lg:py-16 border-b border-gray-100 last:border-b-0 cursor-pointer"
-      onClick={() => onProjectClick(project)}
+      className="group relative py-12 lg:py-16 border-b border-gray-100 last:border-b-0"
     >
+      {/* Whole strip is clickable via the stretched title link */}
       {/* Background highlight on hover */}
       <div className="absolute inset-0 bg-gradient-to-r from-blue-50/0 via-blue-50/50 to-blue-50/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -112,7 +101,7 @@ export default function ProjectStrip({
             className={`lg:col-span-7 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
           >
             <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 group-hover:shadow-2xl group-hover:shadow-gray-200/50 transition-shadow duration-500">
-              {imageSrc !== '/api/placeholder/800/600' ? (
+              {imageSrc ? (
                 <Image
                   src={imageSrc}
                   alt={project.image?.alt || project.title}
@@ -154,7 +143,9 @@ export default function ProjectStrip({
 
               {/* Title */}
               <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
-                {project.title}
+                <Link href={href} className="after:absolute after:inset-0 after:z-10 focus:outline-none focus-visible:underline">
+                  {project.title}
+                </Link>
               </h3>
 
               {/* Description */}
@@ -180,7 +171,7 @@ export default function ProjectStrip({
               </div>
 
               {/* View Details Link */}
-              <div className="inline-flex items-center gap-2 text-blue-600 font-medium group-hover:gap-3 transition-all duration-300">
+              <div aria-hidden="true" className="inline-flex items-center gap-2 text-blue-600 font-medium group-hover:gap-3 transition-all duration-300">
                 <span>{viewDetailsText}</span>
                 <svg
                   className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"

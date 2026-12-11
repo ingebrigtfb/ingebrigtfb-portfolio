@@ -25,7 +25,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-inter)', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
@@ -34,6 +35,7 @@ module.exports = {
         'slide-right': 'slideRight 0.6s ease-out forwards',
         'scale-in': 'scaleIn 0.5s ease-out forwards',
         'bounce-subtle': 'bounceSoft 2s infinite',
+        'marquee': 'marquee 40s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -83,6 +85,10 @@ module.exports = {
             opacity: '1',
             transform: 'scale(1)'
           }
+        },
+        marquee: {
+          'from': { transform: 'translateX(0)' },
+          'to': { transform: 'translateX(-50%)' },
         },
         bounceSoft: {
           '0%, 100%': {

@@ -49,7 +49,28 @@
       "I'm a developer and co-founder of Nordcode AS, where I'm also chairman. We are a small team in Bergen that has built websites for bars, an interior design studio, a cabin development and a tour operator in Greenland.",
       "I studied frontend development at Noroff. When I am not working I run, swim or hike, and fish for trout when I get the chance."
     ],
-    "photoAlt": "Ingebrigt holding a trout in a boat on a lake surrounded by mountains"
+    "photos": [
+      {
+        "src": "/photos/backyard-ultra.jpg",
+        "alt": "Ingebrigt running up a forest trail in a rain jacket during a backyard ultra",
+        "caption": "Backyard ultra"
+      },
+      {
+        "src": "/photos/presenting.jpg",
+        "alt": "Ingebrigt giving a presentation in front of a screen in a meeting room",
+        "caption": "Presenting"
+      },
+      {
+        "src": "/photos/ironman-belgrade.jpg",
+        "alt": "Ingebrigt crossing the finish line at Ironman 70.3 Belgrade",
+        "caption": "Ironman 70.3, Belgrade"
+      },
+      {
+        "src": "/photos/trout-fishing.jpg",
+        "alt": "Ingebrigt holding a trout in a boat on a lake surrounded by mountains",
+        "caption": "Trout fishing"
+      }
+    ]
   },
   "contact": {
     "heading": "Have a project?",

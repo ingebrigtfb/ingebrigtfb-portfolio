@@ -49,7 +49,28 @@
       "Jeg er utvikler og medgründer av Nordcode AS, der jeg også er styreleder. Vi er et lite team i Bergen som har laget nettsider for barer, et interiørdesignbyrå, et hyttefelt og en turoperatør på Grønland.",
       "Jeg studerte frontend-utvikling ved Noroff. Når jeg ikke jobber, løper, svømmer eller går jeg i fjellet, og fisker ørret når jeg får sjansen."
     ],
-    "photoAlt": "Ingebrigt med en ørret i en båt på et vann omgitt av fjell"
+    "photos": [
+      {
+        "src": "/photos/backyard-ultra.jpg",
+        "alt": "Ingebrigt løper opp en skogssti i regnjakke under et backyard ultra-løp",
+        "caption": "Backyard ultra"
+      },
+      {
+        "src": "/photos/presenting.jpg",
+        "alt": "Ingebrigt holder en presentasjon foran en skjerm i et møterom",
+        "caption": "Presentasjon"
+      },
+      {
+        "src": "/photos/ironman-belgrade.jpg",
+        "alt": "Ingebrigt i mål på Ironman 70.3 i Beograd",
+        "caption": "Ironman 70.3, Beograd"
+      },
+      {
+        "src": "/photos/trout-fishing.jpg",
+        "alt": "Ingebrigt med en ørret i en båt på et vann omgitt av fjell",
+        "caption": "Ørretfiske"
+      }
+    ]
   },
   "contact": {
     "heading": "Har du et prosjekt?",

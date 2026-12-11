@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Instrument_Serif } from "next/font/google"
+import { Schibsted_Grotesk } from "next/font/google"
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { languageAlternates, siteUrl } from '@/lib/site'
@@ -8,8 +8,7 @@ import { locales } from '@/i18n/config'
 import ConditionalNavigation from '@/components/ConditionalNavigation'
 import "../globals.css"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" })
+const sans = Schibsted_Grotesk({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-sans" })
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -56,7 +55,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale === 'no' ? 'nb' : locale}>
-      <body className={`${inter.className} ${inter.variable} ${serif.variable} antialiased`}>
+      <body className={`${sans.className} ${sans.variable} antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ConditionalNavigation />
           {children}

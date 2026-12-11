@@ -3,204 +3,102 @@
     "home": "Hjem",
     "about": "Om meg",
     "work": "Arbeid",
-    "services": "Tjenester",
     "contact": "Kontakt"
   },
   "hero": {
-    "firstName": "Ingebrigt",
-    "lastName": "Furnes Bøe",
-    "role": "Utvikler & medgründer",
-    "company": "Nordcode AS",
-    "location": "Bergen, NO",
-    "available": "Ledig for nye prosjekter",
-    "statement": "Jeg bygger raske nettsider som er enkle å oppdatere —",
-    "statementAccent": "og jeg blir med videre etter lansering.",
-    "proofValue": "5/5",
-    "proofLabel": "på Google. Kundene trekker frem oppfølgingen.",
-    "primaryCta": "Start et prosjekt",
-    "secondaryCta": "Se arbeidet",
-    "scroll": "Scroll",
+    "name": "Ingebrigt Furnes Bøe",
+    "line": "Jeg lager nettsider for små bedrifter, og blir med videre etter lansering.",
+    "cta": "Send meg en e-post",
     "portraitAlt": "Portrett av Ingebrigt Furnes Bøe"
   },
-  "about": {
-    "description1": "Hei, jeg er Ingebrigt, en frontend-utvikler og medgründer av Nordcode AS. Jeg studerte frontend-utvikling på Noroff Fagskole i Bergen og har erfaring med å bygge moderne webløsninger, hovedsakelig på frontend, men jeg liker også å dykke ned i backend når det trengs.",
-    "description2": "Utenom koding er jeg lidenskapelig opptatt av trening og utholdenhetssport, og jeg elsker å tilbringe tid i naturen. Enten det er løping, svømming eller fotturer, jeg er alltid klar for en utfordring som rydder tankene og får kroppen i bevegelse.",
-    "label": "Om meg",
-    "statementLead": "Jeg er utvikler og medgründer av Nordcode AS i Bergen. Jeg designer og bygger nettsider for bedrifter —",
-    "statementAccent": "og tar vare på dem lenge etter lansering,",
-    "statementTail": "så kundene slipper å jage etter en utvikler.",
-    "rolesLabel": "Roller",
-    "roles": [
-      "Medgründer og utvikler — Nordcode AS",
-      "Styreleder — Nordcode AS"
-    ],
-    "educationLabel": "Utdanning",
-    "education": "Frontend-utvikling — Noroff Fagskole, Bergen",
-    "photoCaption": "Fri: løping, svømming, fjellturer — og en og annen ørret.",
-    "photoAlt": "Ingebrigt holder en ørret i en båt på et norsk vann",
-    "toolboxLabel": "Verktøykasse",
-    "numbersLabel": "I tall",
-    "categories": {
-      "frontend": "Frontend",
-      "backend": "Backend",
-      "tools": "Verktøy"
-    }
-  },
   "work": {
-    "description": "Et utvalg nylige prosjekter, bygget sammen med teamet i Nordcode AS.",
-    "viewAll": "Se Alle Prosjekter",
-    "visitWebsite": "Besøk Nettside",
-    "viewDetails": "Se casen",
+    "heading": "Nettsider for bedrifter fra Bergen til Nuuk.",
+    "intro": "Sammen med teamet i Nordcode designer og bygger jeg nettsiden, og setter den opp så du kan endre innholdet selv. Etter lansering er vi fortsatt her, og fikser og bygger videre når du trenger det.",
+    "viewProject": "Se prosjektet",
+    "viewAll": "Se alle prosjekter",
+    "launched": "Lansert",
+    "after": "Etterpå",
+    "reviewSource": "Google-anmeldelse",
     "indexTitle": "Alle prosjekter",
-    "indexDescription": "Alt jeg har bygget, de fleste sammen med teamet i Nordcode AS.",
-    "indexLabel": "Oversikt",
-    "filterAll": "Alle",
-    "filterNordcode": "Nordcode",
-    "hoverHint": "Hold over for forhåndsvisning",
-    "indexTitleWord": "Arbeid",
-    "ctaTitle": "Har du et prosjekt i tankene?",
-    "ctaButton": "La oss prate",
-    "sectionLabel": "Utvalgte prosjekter",
-    "headingA": "Utvalgt",
-    "headingB": "arbeid"
+    "indexDescription": "Alt jeg har vært med på å bygge, de fleste sammen med Nordcode."
   },
-  "services": {
-    "label": "Tjenester",
-    "headingA": "Fra første skisse",
-    "headingB": "til lenge etter lansering.",
-    "intro": "Ett team for design, utvikling og oppfølging — så du slipper å koordinere frilansere eller jage etter en utvikler.",
-    "includes": "Inkludert",
-    "items": [
-      {
-        "key": "websites",
-        "title": "Nettsider",
-        "description": "Raske, skreddersydde nettsider designet rundt merkevaren din — bygget for å laste raskt, rangere godt og gjøre besøkende til kunder.",
-        "points": [
-          "Design i Figma",
-          "Utvikling i Next.js og React",
-          "Responsivt og universelt utformet",
-          "Grunnleggende SEO"
-        ]
-      },
-      {
-        "key": "cms",
-        "title": "Publiseringsløsning",
-        "description": "Oppdater tekster, bilder og sider selv, uten å ringe en utvikler hver gang noe endres.",
-        "points": [
-          "Sanity eller WordPress",
-          "Opplæring for redaktører",
-          "Innhold på flere språk",
-          "Bilder og media"
-        ]
-      },
-      {
-        "key": "apps",
-        "title": "Webapper og systemer",
-        "description": "Adminverktøy, menyer, bookingflyter og integrasjoner tilpasset hvordan bedriften din faktisk jobber.",
-        "points": [
-          "Skreddersydde dashbord",
-          "Skjema og e-post",
-          "Databaser med Firebase",
-          "Integrasjoner mot tredjeparter"
-        ]
-      },
-      {
-        "key": "followup",
-        "title": "Oppfølging og drift",
-        "description": "Vi forsvinner ikke etter lansering. Du får oppdateringer, forbedringer og en direkte linje til de som bygget nettsiden din.",
-        "points": [
-          "Hosting og overvåking",
-          "Oppdateringer og sikkerhet",
-          "Løpende forbedringer",
-          "Én fast kontaktperson"
-        ],
-        "highlight": true
-      }
+  "reviews": [
+    {
+      "match": "Wolff",
+      "quote": "Så utrolig fornøyd med både service og nettsiden, anbefales på det varmeste.",
+      "author": "Catharina Wolff",
+      "company": "Wolff Design"
+    },
+    {
+      "match": "Fotspor",
+      "quote": "Vi er veldig fornøyd med utforming og oppfølging av vår nettside.",
+      "author": "Fotspor Film",
+      "company": "Fotspor Film"
+    },
+    {
+      "match": "Work Work",
+      "quote": "Svært fornøyd med nettside og kontinuerlig oppfølging.",
+      "author": "Work-Work Team",
+      "company": "Work Work AS"
+    }
+  ],
+  "reviewsHeading": "Fra kundene",
+  "about": {
+    "heading": "Om meg",
+    "body": [
+      "Jeg er utvikler og medgründer av Nordcode AS, der jeg også er styreleder. Vi er et lite team i Bergen som har laget nettsider for barer, et interiørdesignbyrå, et hyttefelt og en turoperatør på Grønland.",
+      "Jeg studerte frontend-utvikling ved Noroff. Når jeg ikke jobber, løper, svømmer eller går jeg i fjellet, og fisker ørret når jeg får sjansen."
     ],
-    "reviewsLabel": "Hva kundene sier",
-    "reviewsSource": "Google-anmeldelse",
-    "reviews": [
-      {
-        "quote": "Så utrolig fornøyd med både service og nettsiden — anbefales på det varmeste.",
-        "author": "Catharina Wolff",
-        "company": "Wolff Design"
-      },
-      {
-        "quote": "Vi er veldig fornøyd med utforming og oppfølging av vår nettside.",
-        "author": "Fotspor Film",
-        "company": "Fotspor Film"
-      },
-      {
-        "quote": "Svært fornøyd med nettside og kontinuerlig oppfølging.",
-        "author": "Work-Work Team",
-        "company": "Work Work AS"
-      }
-    ],
-    "difference": "Det som skiller oss"
+    "photoAlt": "Ingebrigt med en ørret i en båt på et vann omgitt av fjell"
   },
   "contact": {
-    "label": "Kontakt",
-    "headingA": "La oss bygge",
-    "headingB": "noe bra sammen.",
-    "intro": "Fortell litt om prosjektet ditt. Jeg svarer som regel innen én arbeidsdag.",
-    "emailLabel": "E-post",
+    "heading": "Har du et prosjekt?",
+    "body": "Fortell kort hva du trenger, så tar jeg kontakt.",
     "copy": "Kopier",
     "copied": "Kopiert",
-    "locationLabel": "Holder til i",
-    "locationValue": "Bergen",
-    "socialLabel": "Andre steder",
     "form": {
       "name": "Navn",
       "email": "E-post",
-      "projectType": "Hva trenger du?",
+      "projectType": "Hva gjelder det?",
       "types": {
-        "website": "Nettside",
+        "website": "Ny nettside",
         "cms": "Publiseringsløsning",
         "app": "Webapp",
-        "followup": "Oppfølging",
+        "followup": "Hjelp med en eksisterende side",
         "other": "Noe annet"
       },
-      "message": "Fortell om prosjektet",
-      "messagePlaceholder": "Mål, tidsplan, budsjett — det du vet så langt.",
-      "send": "Send melding",
+      "message": "Melding",
+      "send": "Send",
       "sending": "Sender…",
-      "success": "Takk! Meldingen er sendt — jeg tar kontakt snart.",
+      "success": "Takk! Jeg tar kontakt så snart jeg kan.",
       "error": {
         "required": "Fyll inn navn, e-post og en melding.",
         "invalid": "Sjekk at e-postadressen er riktig.",
-        "server": "Noe gikk galt hos oss. Send meg gjerne en e-post direkte i stedet.",
+        "server": "Noe gikk galt. Send meg gjerne en e-post direkte.",
         "network": "Nettverksfeil. Prøv igjen."
       }
     }
   },
   "footer": {
-    "cta": "Har du et prosjekt i tankene?",
-    "ctaLink": "Ta kontakt",
-    "sitemap": "Sider",
-    "social": "Sosialt",
-    "company": "Selskap",
-    "builtWith": "Bygget med Next.js, Sanity og GSAP",
-    "backToTop": "Til toppen",
-    "copyright": "Alle rettigheter reservert."
-  },
-  "language": {
-    "switch": "Bytt Språk",
-    "english": "English",
-    "norwegian": "Norsk"
+    "copyright": "Ingebrigt Furnes Bøe"
   },
   "caseStudy": {
     "back": "Alle prosjekter",
-    "challenge": "Utfordring",
-    "approach": "Løsning",
-    "result": "Resultat",
-    "stack": "Teknologi",
+    "challenge": "Utgangspunktet",
+    "approach": "Det vi laget",
+    "result": "Resultatet",
+    "stack": "Laget med",
     "visitWebsite": "Besøk nettsiden",
     "sourceCode": "Kildekode",
-    "builtWith": "Bygget sammen med teamet i Nordcode AS",
+    "builtWith": "Laget sammen med Nordcode AS.",
     "nextProject": "Neste prosjekt",
-    "category": "Kategori",
-    "ctaTitle": "Har du et prosjekt i tankene?",
-    "ctaButton": "Ta kontakt"
+    "launched": "Lansert",
+    "after": "Etterpå"
+  },
+  "language": {
+    "switch": "Bytt språk",
+    "english": "English",
+    "norwegian": "Norsk"
   },
   "meta": {
     "title": "Ingebrigt Furnes Bøe – Utvikler i Nordcode",

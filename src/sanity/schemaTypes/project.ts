@@ -49,6 +49,35 @@ export const projectType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'location',
+      title: 'Place',
+      type: 'string',
+      description: 'Where the client is, e.g. "Trondheim" or "Nuuk, Grønland"',
+    }),
+    defineField({
+      name: 'launched',
+      title: 'Launch date',
+      type: 'date',
+      options: { dateFormat: 'MMMM YYYY' },
+    }),
+    defineField({
+      name: 'updates',
+      title: 'Etterpå: work after launch',
+      description: 'Dated log of what was changed, added or fixed after launch. Shown on the project card, newest first. Keep it honest and up to date.',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'update',
+          fields: [
+            defineField({ name: 'date', title: 'Date', type: 'date', validation: (rule) => rule.required() }),
+            defineField({ name: 'text', title: 'What happened', type: 'string', validation: (rule) => rule.required().max(120) }),
+          ],
+          preview: { select: { title: 'text', subtitle: 'date' } },
+        },
+      ],
+    }),
+    defineField({
       name: 'challenge',
       title: 'Case study: Challenge',
       type: 'text',

@@ -2,196 +2,137 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { useTranslations, useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Project } from '@/lib/sanity'
+import { formatMonth, Review, reviewFor } from '@/lib/format'
 import ProjectCover from '@/components/work/ProjectCover'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
 }
 
-const FEATURED_COUNT = 4
+const SHOWN = 4
 
 export default function WorkSection({ projects }: { projects: Project[] }) {
   const t = useTranslations('work')
+  const tAll = useTranslations()
   const locale = useLocale()
   const sectionRef = useRef<HTMLElement>(null)
 
-  // Featured projects first, then the rest, in CMS order
-  const ordered = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)]
-  const displayed = ordered.slice(0, FEATURED_COUNT)
+  const reviews = tAll.raw('reviews') as Review[]
+  // Featured first, then client work done with Nordcode, in CMS order
+  const ordered = [
+    ...projects.filter((p) => p.featured),
+    ...projects.filter((p) => !p.featured && p.nordcode),
+    ...projects.filter((p) => !p.featured && !p.nordcode),
+  ]
+  const shown = ordered.slice(0, SHOWN)
+  const unmatchedReviews = reviews.filter((r) => !shown.some((p) => reviewFor(p.title, [r])))
 
+  // The page's one motion device: on desktop, each card settles back as the next one covers it
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
     const mm = gsap.matchMedia(sectionRef)
-    const ctx = gsap.context(() => {
-      // Heading words rise out of their masks
-      gsap.from('[data-heading-word]', {
-        yPercent: 110,
-        duration: 1.2,
-        ease: 'expo.out',
-        stagger: 0.08,
-        scrollTrigger: { trigger: '[data-heading]', start: 'top 85%', once: true },
-      })
-
-      // Stacked cards (desktop): each card shrinks and dims as the next one slides over it
-      mm.add('(min-width: 1024px)', () => {
-        const cards = gsap.utils.toArray<HTMLElement>('[data-card]')
-        cards.forEach((card, i) => {
-          const next = cards[i + 1]
-          if (!next) return
-          const inner = card.querySelector('[data-card-inner]')
-          gsap.to(inner, {
-            scale: 0.9,
-            filter: 'brightness(0.7)',
-            ease: 'none',
-            scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
-          })
+    mm.add('(min-width: 1024px)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>('[data-card]')
+      cards.forEach((card, i) => {
+        const next = cards[i + 1]
+        if (!next) return
+        gsap.to(card.querySelector('[data-card-inner]'), {
+          scale: 0.94,
+          ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
         })
       })
-
-      // Mobile: simple rise per card
-      mm.add('(max-width: 1023px)', () => {
-        gsap.utils.toArray<HTMLElement>('[data-card]').forEach((card) => {
-          gsap.from(card, {
-            opacity: 0,
-            y: 60,
-            duration: 1,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-          })
-        })
-      })
-    }, sectionRef)
-
-    return () => {
-      ctx.revert()
-      mm.revert()
-    }
+    })
+    return () => mm.revert()
   }, [])
 
   return (
-    <section ref={sectionRef} id="work" className="relative bg-[#FAFAFA] py-24 lg:py-40">
-      <div className="container mx-auto px-6 lg:px-8">
-        {/* ---------- Header ---------- */}
-        <div className="mb-10 flex items-center justify-between border-b border-gray-200 pb-6 text-xs uppercase tracking-[0.2em] text-gray-500 lg:mb-16">
-          <span>[ {t('sectionLabel')} ]</span>
-          <span>Nordcode AS</span>
-        </div>
+    <section ref={sectionRef} id="work" className="container mx-auto scroll-mt-16 border-t border-line px-6 py-20 lg:px-8 lg:py-28">
+      <h2 className="max-w-4xl text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.025em]">
+        {t('heading')}
+      </h2>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{t('intro')}</p>
 
-        <div className="mb-16 flex flex-col gap-8 lg:mb-24 lg:flex-row lg:items-end lg:justify-between">
-          <h2
-            data-heading
-            className="text-[clamp(3.5rem,11vw,11rem)] font-semibold leading-[0.85] tracking-[-0.06em] text-gray-950"
-          >
-            <span className="block overflow-hidden pb-[0.08em]">
-              <span data-heading-word className="inline-block">
-                {t('headingA')}
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-[0.12em] pl-[0.6em]">
-              <span
-                data-heading-word
-                className="inline-block font-serif font-normal italic tracking-[-0.02em] text-blue-600"
-              >
-                {t('headingB')}
-              </span>
-            </span>
-          </h2>
-
-          <div className="flex max-w-sm flex-col gap-6 lg:items-end lg:pb-4 lg:text-right">
-            <p className="text-lg leading-relaxed text-gray-600">{t('description')}</p>
-            <Link
-              href={`/${locale}/work`}
-              className="group inline-flex items-center gap-3 self-start rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-950 transition-colors duration-300 hover:border-gray-950 lg:self-end"
-            >
-              {t('viewAll')}
-              <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950 text-white transition-transform duration-300 group-hover:translate-x-0.5">
-                →
-              </span>
-            </Link>
-          </div>
-        </div>
-
-        {/* ---------- Stacked cards ---------- */}
-        <ol className="flex flex-col gap-8 lg:gap-[12vh]">
-          {displayed.map((project, i) => (
-            <li
-              key={project._id}
-              data-card
-              className="lg:sticky"
-              style={{ top: `calc(6rem + ${i * 1.75}rem)` }}
-            >
-              <Link
-                href={`/${locale}/work/${project.slug}`}
+      <ol className="mt-14 flex flex-col gap-6 lg:mt-20 lg:gap-[10vh]">
+        {shown.map((project, i) => {
+          const review = reviewFor(project.title, reviews)
+          const launched = formatMonth(project.launched, locale)
+          const meta = [project.location, launched && `${t('launched')} ${launched}`].filter(Boolean).join(' · ')
+          return (
+            <li key={project._id} data-card className="lg:sticky" style={{ top: `calc(5rem + ${i * 1.25}rem)` }}>
+              <article
                 data-card-inner
-                className="group grid origin-top overflow-hidden rounded-[2rem] bg-gray-950 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)] lg:h-[calc(100svh-10rem)] lg:max-h-[760px] lg:grid-cols-12"
+                className="grid origin-top overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-12"
               >
-                {/* Info */}
-                <div className="flex flex-col justify-between gap-10 p-8 lg:col-span-5 lg:p-12">
-                  <div className="flex items-center text-xs uppercase tracking-[0.2em] text-white/50">
-                    <span className="flex items-center gap-2">
-                      {project.category}
-                      {project.nordcode && (
-                        <span className="rounded-full border border-blue-400/40 px-2 py-0.5 text-[10px] tracking-[0.15em] text-blue-300">
-                          Nordcode
-                        </span>
-                      )}
-                    </span>
-                  </div>
-
+                <div className="flex flex-col gap-6 p-7 lg:col-span-5 lg:p-10">
                   <div>
-                    <h3 className="text-[clamp(2.2rem,3.8vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] [overflow-wrap:anywhere]">
-                      {project.title}
+                    <h3 className="text-3xl font-bold tracking-[-0.02em] lg:text-4xl">
+                      <Link href={`/${locale}/work/${project.slug}`} className="hover:text-accent">
+                        {project.title}
+                      </Link>
                     </h3>
-                    <p className="mt-6 line-clamp-3 max-w-md text-base leading-relaxed text-white/60 lg:text-lg">
-                      {project.challenge || project.description}
-                    </p>
+                    {meta && <p className="mt-2 text-muted">{meta}</p>}
                   </div>
 
-                  <div className="flex flex-wrap items-end justify-between gap-6">
-                    <ul className="flex max-w-[70%] flex-wrap gap-2">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <li key={tech} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="inline-flex items-center gap-3 text-sm font-medium">
-                      <span className="hidden sm:inline">{t('viewDetails')}</span>
-                      <span className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white text-gray-950">
-                        <span className="absolute inset-0 scale-0 rounded-full bg-blue-600 transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover:scale-100" />
-                        <svg
-                          aria-hidden="true"
-                          viewBox="0 0 24 24"
-                          className="relative h-5 w-5 transition-all duration-500 group-hover:-rotate-45 group-hover:text-white"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1.75}
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                    </span>
-                  </div>
-                </div>
+                  <p className="line-clamp-4 leading-relaxed">{project.challenge || project.description}</p>
 
-                {/* Image */}
-                <div className="relative p-3 pt-0 lg:col-span-7 lg:p-3 lg:pl-0">
-                  <div className="relative aspect-[16/10] h-full w-full overflow-hidden rounded-[1.5rem] bg-white/5 [container-type:inline-size] lg:aspect-auto">
-                    <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]">
-                      <ProjectCover project={project} sizes="(max-width: 1024px) 100vw, 60vw" />
+                  {review && (
+                    <figure className="border-l-2 border-ink pl-4">
+                      <blockquote className="text-lg leading-snug">“{review.quote}”</blockquote>
+                      <figcaption className="mt-2 text-sm text-muted">
+                        {review.author}, {t('reviewSource')}
+                      </figcaption>
+                    </figure>
+                  )}
+
+                  {project.updates && project.updates.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-sm font-bold">{t('after')}</p>
+                      <ul className="space-y-1 text-sm">
+                        {project.updates.slice(0, 4).map((u) => (
+                          <li key={u._key ?? u.date + u.text} className="flex gap-3">
+                            <span className="w-20 shrink-0 text-accent">{formatMonth(u.date, locale)}</span>
+                            <span>{u.text}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
+                  )}
+
+                  <Link href={`/${locale}/work/${project.slug}`} className="text-link mt-auto self-start">
+                    {t('viewProject')}
+                  </Link>
                 </div>
-              </Link>
+
+                <div className="relative aspect-[16/10] border-t border-line lg:col-span-7 lg:border-l lg:border-t-0">
+                  <ProjectCover project={project} sizes="(max-width: 1024px) 100vw, 58vw" />
+                </div>
+              </article>
             </li>
+          )
+        })}
+      </ol>
+
+      {unmatchedReviews.length > 0 && (
+        <div className="mt-20 grid gap-8 md:grid-cols-2 lg:mt-28">
+          {unmatchedReviews.map((review) => (
+            <figure key={review.author} className="border-l-2 border-ink pl-4">
+              <blockquote className="text-lg leading-snug">“{review.quote}”</blockquote>
+              <figcaption className="mt-2 text-sm text-muted">
+                {review.author === review.company ? review.author : `${review.author}, ${review.company}`}. {t('reviewSource')}
+              </figcaption>
+            </figure>
           ))}
-        </ol>
-      </div>
+        </div>
+      )}
+
+      <Link href={`/${locale}/work`} className="text-link mt-14 inline-block text-lg">
+        {t('viewAll')}
+      </Link>
     </section>
   )
 }

@@ -9,22 +9,27 @@
   }
 
   body {
-    @apply bg-[#FAFAFA] text-gray-900;
+    @apply bg-ground text-ink;
     margin: 0;
-    padding: 0;
     min-height: 100vh;
     overflow-x: clip;
-    font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Hero section - full viewport */
-  .hero-height {
-    min-height: 100vh;
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 3px;
   }
 
-  /* Respect reduced motion preferences */
+  ::selection {
+    background: theme('colors.ink');
+    color: theme('colors.ground');
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -37,91 +42,9 @@
   }
 }
 
-/* Custom scrollbar for light theme */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F3F4F6;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #3B82F6;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
-}
-
-/* Improved focus styles - blue accent */
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-  outline: 2px solid #3B82F6;
-  outline-offset: 2px;
-}
-
-/* Enhanced backdrop blur support */
-.backdrop-blur-sm {
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.backdrop-blur-lg {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-/* Duotone photo effect */
-.duotone {
-  position: relative;
-  filter: grayscale(100%);
-}
-
-.duotone::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #3B82F6;
-  mix-blend-mode: multiply;
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-/* Smooth link underline animation */
-.link-underline {
-  position: relative;
-}
-
-.link-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: #3B82F6;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
-}
-
-.link-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* GSAP animation helpers */
-.gsap-hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Selection color */
-::selection {
-  background: #3B82F6;
-  color: white;
+/* Body links: plain underline that tightens on hover */
+@layer components {
+  .text-link {
+    @apply underline decoration-1 underline-offset-[0.2em] transition-colors hover:text-accent;
+  }
 }

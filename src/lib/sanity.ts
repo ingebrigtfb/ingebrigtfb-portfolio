@@ -36,6 +36,9 @@ export interface Project {
   nordcode: boolean
   order?: number
   language?: string | null
+  location?: string
+  launched?: string
+  updates?: Array<{ _key?: string; date: string; text: string }>
   // Case study fields (optional)
   challenge?: string
   approach?: string

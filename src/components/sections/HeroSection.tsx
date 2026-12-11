@@ -53,11 +53,12 @@ export default function HeroSection() {
       {/* Name: two heavy lines spanning the page */}
       <div ref={nameRef} className="container relative z-0 mx-auto px-6 lg:px-8">
         <h1 className="select-none font-extrabold leading-[0.8] tracking-[-0.065em]">
-          <span className="sr-only">{t('name')}</span>
-          <span aria-hidden="true" className="-ml-[0.05em] flex overflow-hidden pb-[0.12em] text-[16.5vw] lg:text-[18vw]">
+          {/* The visible letters are the heading text; the hidden space keeps "Ingebrigt Furnes Bøe" readable for crawlers */}
+          <span className="-ml-[0.05em] flex overflow-hidden pb-[0.12em] text-[16.5vw] lg:text-[18vw]">
             <Letters word={first} />
           </span>
-          <span aria-hidden="true" className="-mt-[0.1em] flex justify-end overflow-hidden pb-[0.14em] text-[13.2vw] lg:text-[14.5vw]">
+          <span className="sr-only"> </span>
+          <span className="-mt-[0.1em] flex justify-end overflow-hidden pb-[0.14em] text-[13.2vw] lg:text-[14.5vw]">
             <Letters word={last} />
           </span>
         </h1>

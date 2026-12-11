@@ -5,6 +5,8 @@ import AboutSection from '@/components/sections/AboutSection'
 import ContactSection from '@/components/sections/ContactSection'
 import Footer from '@/components/sections/Footer'
 import { getAllProjects } from '@/lib/sanity-queries'
+import JsonLd from '@/components/JsonLd'
+import { profilePage } from '@/lib/structured-data'
 
 export const revalidate = 60
 
@@ -15,6 +17,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <JsonLd data={profilePage(locale)} />
       <main>
         <HeroSection />
         <WorkSection projects={projects} />

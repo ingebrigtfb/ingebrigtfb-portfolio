@@ -29,6 +29,8 @@ export interface Project {
     asset?: {
       _id?: string
       url?: string
+      width?: number
+      height?: number
     }
     alt?: string
   }
@@ -79,4 +81,12 @@ export function projectImageSrc(project: Pick<Project, 'title' | 'image'>): stri
   if (project.image?.asset?.url) return project.image.asset.url
   if (project.title === 'Olav Solberg AS') return '/olavsolberg.png'
   return null
+}
+
+/** CSS aspect-ratio for a project's screenshot, so it can be shown uncropped. */
+export function projectImageAspect(project: Pick<Project, 'image'>, fallback = 16 / 9): number {
+  const w = project.image?.asset?.width
+  const h = project.image?.asset?.height
+  // Very tall captures (e.g. phone screenshots) are capped and shown from the top
+  return w && h ? Math.max(w / h, 1.25) : fallback
 }

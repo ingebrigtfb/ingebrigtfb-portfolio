@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Project } from '@/lib/sanity'
+import { Project, projectImageAspect } from '@/lib/sanity'
 import { formatMonth, Review, reviewFor } from '@/lib/format'
 import ProjectCover from '@/components/work/ProjectCover'
 
@@ -41,10 +41,10 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
         const next = cards[i + 1]
         if (!next) return
         gsap.to(card.querySelector('[data-card-inner]'), {
-          scale: 0.92,
-          filter: 'brightness(0.6)',
+          // Only shrink once the next card is actually sliding over; never dim the card being read
+          scale: 0.95,
           ease: 'none',
-          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
+          scrollTrigger: { trigger: next, start: 'top 65%', end: 'top 15%', scrub: true },
         })
       })
     })
@@ -116,7 +116,11 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
                     </Link>
                   </div>
 
-                  <div className="relative aspect-[16/10] overflow-hidden lg:col-span-7 lg:m-3 lg:ml-0 lg:rounded-2xl">
+                  {/* Framed at the screenshot's own aspect ratio, so the site is never cropped */}
+                  <div
+                    className="relative overflow-hidden lg:col-span-7 lg:m-3 lg:ml-0 lg:self-center lg:rounded-2xl"
+                    style={{ aspectRatio: projectImageAspect(project) }}
+                  >
                     <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                       <ProjectCover project={project} sizes="(max-width: 1024px) 100vw, 58vw" />
                     </div>

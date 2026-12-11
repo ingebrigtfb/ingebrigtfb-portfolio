@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Footer from '@/components/sections/Footer'
 import { getAllProjects, getProjectBySlug } from '@/lib/sanity-queries'
-import { projectImageSrc } from '@/lib/sanity'
+import { projectImageAspect, projectImageSrc } from '@/lib/sanity'
 import { formatMonth, Review, reviewFor } from '@/lib/format'
 import { locales } from '@/i18n/config'
 import { languageAlternates, siteUrl } from '@/lib/site'
@@ -91,7 +91,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           <p className="mt-8 max-w-3xl text-xl leading-relaxed lg:text-2xl">{project.description}</p>
 
           {image && (
-            <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="relative mt-14 overflow-hidden rounded-2xl border border-line bg-white" style={{ aspectRatio: projectImageAspect(project) }}>
               <Image src={image} alt={project.image?.alt || project.title} fill priority className="object-cover object-top" sizes="(max-width: 1024px) 100vw, 1024px" />
             </div>
           )}

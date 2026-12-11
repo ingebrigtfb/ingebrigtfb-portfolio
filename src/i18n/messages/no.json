@@ -139,30 +139,49 @@
     "difference": "Det som skiller oss"
   },
   "contact": {
-    "title": "Kom i kontakt",
-    "subtitle": "med meg",
-    "description": "Klar til å starte ditt neste prosjekt? La oss diskutere hvordan vi kan jobbe sammen for å skape noe fantastisk.",
-    "getInTouch": "Ta Kontakt",
-    "email": "E-post",
-    "location": "Lokasjon",
-    "locationValue": "Bergen, Norge",
+    "label": "Kontakt",
+    "headingA": "La oss bygge",
+    "headingB": "noe bra sammen.",
+    "intro": "Fortell litt om prosjektet ditt. Jeg svarer som regel innen én arbeidsdag.",
+    "emailLabel": "E-post",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "locationLabel": "Holder til i",
+    "locationValue": "Bergen",
+    "socialLabel": "Andre steder",
     "form": {
-      "name": "Ditt Navn",
-      "email": "Din E-post",
-      "message": "Din Melding",
-      "send": "Send Melding",
-      "sending": "Sender...",
-      "success": "Melding sendt! Jeg kommer tilbake til deg snart.",
+      "name": "Navn",
+      "email": "E-post",
+      "projectType": "Hva trenger du?",
+      "types": {
+        "website": "Nettside",
+        "cms": "Publiseringsløsning",
+        "app": "Webapp",
+        "followup": "Oppfølging",
+        "other": "Noe annet"
+      },
+      "message": "Fortell om prosjektet",
+      "messagePlaceholder": "Mål, tidsplan, budsjett — det du vet så langt.",
+      "send": "Send melding",
+      "sending": "Sender…",
+      "success": "Takk! Meldingen er sendt — jeg tar kontakt snart.",
       "error": {
-        "required": "Alle felt er påkrevd",
-        "network": "Nettverksfeil. Vennligst prøv igjen."
+        "required": "Fyll inn navn, e-post og en melding.",
+        "invalid": "Sjekk at e-postadressen er riktig.",
+        "server": "Noe gikk galt hos oss. Send meg gjerne en e-post direkte i stedet.",
+        "network": "Nettverksfeil. Prøv igjen."
       }
     }
   },
   "footer": {
-    "copyright": "Alle rettigheter reservert.",
-    "madeWith": "Laget med",
-    "and": "og"
+    "cta": "Har du et prosjekt i tankene?",
+    "ctaLink": "Ta kontakt",
+    "sitemap": "Sider",
+    "social": "Sosialt",
+    "company": "Selskap",
+    "builtWith": "Bygget med Next.js, Sanity og GSAP",
+    "backToTop": "Til toppen",
+    "copyright": "Alle rettigheter reservert."
   },
   "language": {
     "switch": "Bytt Språk",

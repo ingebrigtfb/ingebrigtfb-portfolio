@@ -139,30 +139,49 @@
     "difference": "Our difference"
   },
   "contact": {
-    "title": "Let's",
-    "subtitle": "Connect",
-    "description": "Ready to start your next project? Let's discuss how we can work together to create something amazing.",
-    "getInTouch": "Get in Touch",
-    "email": "Email",
-    "location": "Location",
+    "label": "Contact",
+    "headingA": "Let's build",
+    "headingB": "something good.",
+    "intro": "Tell me a little about your project. I usually reply within one working day.",
+    "emailLabel": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "locationLabel": "Based in",
     "locationValue": "Bergen, Norway",
+    "socialLabel": "Elsewhere",
     "form": {
-      "name": "Your Name",
-      "email": "Your Email",
-      "message": "Your Message",
-      "send": "Send Message",
-      "sending": "Sending...",
-      "success": "Message sent successfully! I'll get back to you soon.",
+      "name": "Name",
+      "email": "Email",
+      "projectType": "What do you need?",
+      "types": {
+        "website": "Website",
+        "cms": "Content management",
+        "app": "Web app",
+        "followup": "Follow-up",
+        "other": "Something else"
+      },
+      "message": "Tell me about the project",
+      "messagePlaceholder": "Goals, timeline, budget — whatever you know so far.",
+      "send": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks! Your message is on its way — I'll get back to you soon.",
       "error": {
-        "required": "All fields are required",
+        "required": "Please fill in your name, email and a message.",
+        "invalid": "Please check that your email address is correct.",
+        "server": "Something went wrong on our side. Please email me directly instead.",
         "network": "Network error. Please try again."
       }
     }
   },
   "footer": {
-    "copyright": "All rights reserved.",
-    "madeWith": "Made with",
-    "and": "and"
+    "cta": "Have a project in mind?",
+    "ctaLink": "Get in touch",
+    "sitemap": "Sitemap",
+    "social": "Social",
+    "company": "Company",
+    "builtWith": "Built with Next.js, Sanity & GSAP",
+    "backToTop": "Back to top",
+    "copyright": "All rights reserved."
   },
   "language": {
     "switch": "Switch Language",

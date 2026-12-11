@@ -1,331 +1,293 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import BergenClock from '@/components/ui/BergenClock'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
 }
 
-interface FormData {
-  name: string
-  email: string
-  message: string
-}
+export const CONTACT_EMAIL = 'ingebrigtfurnesboe@gmail.com'
 
-interface FormStatus {
-  loading: boolean
-  success: boolean
-  error: string | null
-}
+export const SOCIAL_LINKS = [
+  { label: 'GitHub', href: 'https://github.com/ingebrigtfb' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ingebrigt-furnes-b%C3%B8e-5a86582a8/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/ingebrigt.fb/' },
+]
+
+const PROJECT_TYPES = ['website', 'cms', 'app', 'followup', 'other'] as const
+type ProjectType = (typeof PROJECT_TYPES)[number]
+
+type Status = { state: 'idle' | 'sending' | 'success' | 'error'; error?: string }
+
+const inputClass =
+  'peer w-full border-0 border-b border-gray-300 bg-transparent px-0 pb-3 pt-7 text-lg text-gray-950 placeholder-transparent transition-colors focus:border-gray-950 focus:outline-none focus:ring-0'
+const labelClass =
+  'pointer-events-none absolute left-0 top-7 text-lg text-gray-400 transition-all duration-300 peer-focus:top-0 peer-focus:text-xs peer-focus:uppercase peer-focus:tracking-[0.2em] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.2em]'
 
 export default function ContactSection() {
   const t = useTranslations('contact')
   const sectionRef = useRef<HTMLElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: '',
-  })
-
-  const [status, setStatus] = useState<FormStatus>({
-    loading: false,
-    success: false,
-    error: null,
-  })
+  const [form, setForm] = useState({ name: '', email: '', message: '', company: '' })
+  const [projectType, setProjectType] = useState<ProjectType>('website')
+  const [status, setStatus] = useState<Status>({ state: 'idle' })
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion || !contentRef.current) return
-
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
+      gsap.from('[data-heading-line]', {
+        yPercent: 110,
+        duration: 1.2,
+        ease: 'expo.out',
+        stagger: 0.1,
+        scrollTrigger: { trigger: '[data-heading]', start: 'top 85%', once: true },
+      })
+      gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 40,
+          duration: 1,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: contentRef.current,
-            start: 'top 80%',
-            once: true,
-          },
-        }
-      )
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        })
+      })
     }, sectionRef)
-
     return () => ctx.revert()
   }, [])
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
+  const update = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+    if (status.state === 'error') setStatus({ state: 'idle' })
+  }
 
-    if (status.error) {
-      setStatus((prev) => ({ ...prev, error: null }))
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`
     }
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setStatus({
-        loading: false,
-        success: false,
-        error: t('form.error.required'),
-      })
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus({ state: 'error', error: t('form.error.required') })
       return
     }
-
-    setStatus({
-      loading: true,
-      success: false,
-      error: null,
-    })
-
+    setStatus({ state: 'sending' })
     try {
-      const response = await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, projectType }),
       })
-
-      const result = await response.json()
-
-      if (response.ok) {
-        setStatus({
-          loading: false,
-          success: true,
-          error: null,
-        })
-
-        setFormData({
-          name: '',
-          email: '',
-          message: '',
-        })
-
-        setTimeout(() => {
-          setStatus((prev) => ({ ...prev, success: false }))
-        }, 5000)
-      } else {
-        setStatus({
-          loading: false,
-          success: false,
-          error: result.error || 'Failed to send message',
-        })
+      if (res.ok) {
+        setStatus({ state: 'success' })
+        setForm({ name: '', email: '', message: '', company: '' })
+        return
       }
+      const data = await res.json().catch(() => ({}))
+      const key = ['required', 'invalid', 'server'].includes(data.error) ? data.error : 'server'
+      setStatus({ state: 'error', error: t(`form.error.${key}`) })
     } catch {
-      setStatus({
-        loading: false,
-        success: false,
-        error: t('form.error.network'),
-      })
+      setStatus({ state: 'error', error: t('form.error.network') })
     }
   }
 
   return (
-    <section ref={sectionRef} id="contact" className="py-24 lg:py-32 bg-gray-50">
+    <section ref={sectionRef} id="contact" className="relative overflow-hidden bg-[#FAFAFA] py-24 lg:py-40">
       <div className="container mx-auto px-6 lg:px-8">
-        <div ref={contentRef} className="max-w-2xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              {t('title')} <span className="text-blue-600">{t('subtitle')}</span>
-            </h2>
-            <div className="w-16 h-1 bg-blue-600 mx-auto rounded-full mb-6" />
-            <p className="text-gray-600 text-lg">{t('description')}</p>
-          </div>
+        {/* ---------- Label ---------- */}
+        <div className="mb-10 flex items-center justify-between border-b border-gray-200 pb-6 text-xs uppercase tracking-[0.2em] text-gray-500 lg:mb-16">
+          <span>[ {t('label')} ]</span>
+          <span className="inline-flex items-center gap-2 normal-case tracking-normal text-gray-700">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Bergen · <BergenClock />
+          </span>
+        </div>
 
-          {/* Contact Info */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 mb-12 text-center">
-            <a
-              href="mailto:ingebrigtfurnesboe@gmail.com"
-              className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
-              <span>ingebrigtfurnesboe@gmail.com</span>
-            </a>
-            <span className="hidden sm:block text-gray-300">|</span>
-            <div className="flex items-center gap-2 text-gray-600">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-              </svg>
-              <span>{t('locationValue')}</span>
+        {/* ---------- Heading ---------- */}
+        <h2
+          data-heading
+          className="mb-16 text-[clamp(3rem,9.5vw,10rem)] font-semibold leading-[0.88] tracking-[-0.06em] text-gray-950 lg:mb-24"
+        >
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span data-heading-line className="block">
+              {t('headingA')}
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-[0.14em]">
+            <span data-heading-line className="block font-serif font-normal italic tracking-[-0.02em] text-blue-600">
+              {t('headingB')}
+            </span>
+          </span>
+        </h2>
+
+        <div className="grid gap-16 lg:grid-cols-12">
+          {/* ---------- Direct contact ---------- */}
+          <aside data-rise className="flex flex-col gap-12 lg:col-span-4">
+            <p className="text-lg leading-relaxed text-gray-600">{t('intro')}</p>
+
+            <div>
+              <p className="mb-3 text-xs uppercase tracking-[0.2em] text-gray-500">{t('emailLabel')}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="break-all text-xl font-medium text-gray-950 underline decoration-gray-300 underline-offset-[6px] transition-colors hover:decoration-gray-950 lg:text-2xl"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="rounded-full border border-gray-300 px-3 py-1 text-xs font-medium text-gray-700 transition-colors hover:border-gray-950 hover:text-gray-950"
+                  aria-live="polite"
+                >
+                  {copied ? `✓ ${t('copied')}` : t('copy')}
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* Contact Form */}
-          <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Success Message */}
-              {status.success && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <p className="text-green-700 font-medium">{t('form.success')}</p>
+            <div className="border-t border-gray-200 pt-8">
+              <p className="mb-2 text-xs uppercase tracking-[0.2em] text-gray-500">{t('locationLabel')}</p>
+              <p className="text-gray-950">{t('locationValue')}</p>
+            </div>
+
+            <div>
+              <p className="mb-3 text-xs uppercase tracking-[0.2em] text-gray-500">{t('socialLabel')}</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {SOCIAL_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1 text-gray-950"
+                    >
+                      <span className="link-underline">{link.label}</span>
+                      <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+
+          {/* ---------- Brief form ---------- */}
+          <form
+            data-rise
+            onSubmit={submit}
+            noValidate
+            className="relative rounded-[2rem] border border-gray-200 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)] sm:p-10 lg:col-span-7 lg:col-start-6 lg:p-12"
+          >
+            {status.state === 'success' ? (
+              <div className="flex min-h-[420px] flex-col items-start justify-center gap-6">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-2xl text-white" aria-hidden="true">
+                  ✓
+                </span>
+                <p className="font-serif text-3xl italic leading-snug text-gray-950 lg:text-4xl" role="status">
+                  {t('form.success')}
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-10">
+                <fieldset>
+                  <legend className="mb-4 text-xs uppercase tracking-[0.2em] text-gray-500">{t('form.projectType')}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PROJECT_TYPES.map((type) => {
+                      const active = projectType === type
+                      return (
+                        <label
+                          key={type}
+                          className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-all duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-500 ${
+                            active
+                              ? 'border-gray-950 bg-gray-950 text-white'
+                              : 'border-gray-300 text-gray-700 hover:border-gray-950 hover:text-gray-950'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="projectType"
+                            value={type}
+                            checked={active}
+                            onChange={() => setProjectType(type)}
+                            className="sr-only"
+                          />
+                          {t(`form.types.${type}`)}
+                        </label>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+
+                <div className="grid gap-10 sm:grid-cols-2">
+                  <div className="relative">
+                    <input id="contact-name" name="name" type="text" autoComplete="name" placeholder=" " value={form.name} onChange={update} className={inputClass} required />
+                    <label htmlFor="contact-name" className={labelClass}>
+                      {t('form.name')}
+                    </label>
+                  </div>
+                  <div className="relative">
+                    <input id="contact-email" name="email" type="email" autoComplete="email" placeholder=" " value={form.email} onChange={update} className={inputClass} required />
+                    <label htmlFor="contact-email" className={labelClass}>
+                      {t('form.email')}
+                    </label>
                   </div>
                 </div>
-              )}
 
-              {/* Error Message */}
-              {status.error && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <p className="text-red-700 font-medium">{status.error}</p>
-                  </div>
+                <div className="relative">
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    placeholder=" "
+                    value={form.message}
+                    onChange={update}
+                    className={`${inputClass} resize-none`}
+                    required
+                  />
+                  <label htmlFor="contact-message" className={labelClass}>
+                    {t('form.message')}
+                  </label>
+                  <p className="mt-2 text-sm text-gray-400">{t('form.messagePlaceholder')}</p>
                 </div>
-              )}
 
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1.5">
-                    {t('form.name')}
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none transition-colors"
-                    disabled={status.loading}
-                  />
+                {/* Honeypot: hidden from people, tempting for bots */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="contact-company">Company</label>
+                  <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" value={form.company} onChange={update} />
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
-                    {t('form.email')}
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none transition-colors"
-                    disabled={status.loading}
-                  />
+
+                <div className="flex flex-wrap items-center justify-between gap-6">
+                  <p role="alert" className="min-h-[1.5rem] text-sm text-red-600">
+                    {status.state === 'error' ? status.error : ''}
+                  </p>
+                  <button
+                    type="submit"
+                    disabled={status.state === 'sending'}
+                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gray-950 py-4 pl-7 pr-4 text-base font-medium text-white disabled:cursor-wait disabled:opacity-70"
+                  >
+                    <span className="absolute inset-0 translate-y-full bg-blue-600 transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover:translate-y-0" />
+                    <span className="relative">{status.state === 'sending' ? t('form.sending') : t('form.send')}</span>
+                    <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white text-gray-950 transition-transform duration-500 group-hover:-rotate-45">
+                      →
+                    </span>
+                  </button>
                 </div>
               </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1.5">
-                  {t('form.message')}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none transition-colors resize-none"
-                  disabled={status.loading}
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={status.loading}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3.5 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {status.loading ? (
-                  <>
-                    <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                    <span>{t('form.sending')}</span>
-                  </>
-                ) : (
-                  <span>{t('form.send')}</span>
-                )}
-              </button>
-            </form>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex justify-center gap-4 mt-10">
-            <a
-              href="https://github.com/ingebrigtfb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:border-blue-200 transition-all duration-300"
-              aria-label="GitHub"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ingebrigt-furnes-b%C3%B8e-5a86582a8/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:border-blue-200 transition-all duration-300"
-              aria-label="LinkedIn"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-            </a>
-            <a
-              href="https://www.instagram.com/ingebrigt.fb/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:border-blue-200 transition-all duration-300"
-              aria-label="Instagram"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-              </svg>
-            </a>
-          </div>
+            )}
+          </form>
         </div>
       </div>
     </section>

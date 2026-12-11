@@ -240,7 +240,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
       </div>
 
       {/* ---------- Tech marquee ---------- */}
-      <div className="mt-24 lg:mt-32 border-y border-gray-200 py-6 overflow-hidden" aria-hidden="true">
+      <div className="my-24 lg:my-32 border-y border-gray-200 py-6 overflow-hidden" aria-hidden="true">
         <div className="flex w-max animate-marquee motion-reduce:animate-none">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
@@ -255,28 +255,6 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      {/* ---------- CTA ---------- */}
-      <section className="container mx-auto px-6 lg:px-8 py-24 lg:py-32">
-        <Link
-          href={`/${locale}#contact`}
-          className="group relative block overflow-hidden rounded-[2rem] bg-gray-950 px-8 py-16 lg:px-16 lg:py-24 text-white"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-600/40 blur-3xl transition-transform duration-1000 group-hover:scale-150"
-          />
-          <span className="relative block text-xs uppercase tracking-[0.2em] text-white/50 mb-6">[ Nordcode AS ]</span>
-          <span className="relative flex flex-wrap items-end justify-between gap-8">
-            <span className="text-[clamp(2.5rem,7vw,6.5rem)] leading-[0.9] tracking-[-0.05em] font-semibold max-w-4xl">
-              {t('ctaTitle')}
-            </span>
-            <span className="inline-flex items-center gap-3 rounded-full bg-white text-gray-950 px-7 py-4 text-base font-medium transition-transform duration-500 group-hover:-translate-y-1">
-              {t('ctaButton')}
-              <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-            </span>
-          </span>
-        </Link>
-      </section>
     </div>
   )
 }

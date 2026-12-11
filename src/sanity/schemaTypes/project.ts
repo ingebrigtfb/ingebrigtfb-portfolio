@@ -5,11 +5,25 @@ export const projectType = defineType({
   title: 'Project',
   type: 'document',
   fields: [
+    // Required by @sanity/document-internationalization: stores the document's language
+    defineField({
+      name: 'language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
     defineField({
       name: 'title',
       title: 'Title',
       type: 'string',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      description: 'URL of the case study page (/work/<slug>). Falls back to the title if left empty.',
+      options: { source: 'title', maxLength: 96 },
     }),
     defineField({
       name: 'category',
@@ -33,6 +47,66 @@ export const projectType = defineType({
       title: 'Description',
       type: 'text',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'location',
+      title: 'Place',
+      type: 'string',
+      description: 'Where the client is, e.g. "Trondheim" or "Nuuk, Grønland"',
+    }),
+    defineField({
+      name: 'launched',
+      title: 'Launch date',
+      type: 'date',
+      options: { dateFormat: 'MMMM YYYY' },
+    }),
+    defineField({
+      name: 'updates',
+      title: 'Etterpå: work after launch',
+      description: 'Dated log of what was changed, added or fixed after launch. Shown on the project card, newest first. Keep it honest and up to date.',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'update',
+          fields: [
+            defineField({ name: 'date', title: 'Date', type: 'date', validation: (rule) => rule.required() }),
+            defineField({ name: 'text', title: 'What happened', type: 'string', validation: (rule) => rule.required().max(120) }),
+          ],
+          preview: { select: { title: 'text', subtitle: 'date' } },
+        },
+      ],
+    }),
+    defineField({
+      name: 'challenge',
+      title: 'Case study: Challenge',
+      type: 'text',
+      rows: 3,
+      description: 'What problem did the client have?',
+    }),
+    defineField({
+      name: 'approach',
+      title: 'Case study: Approach',
+      type: 'text',
+      rows: 4,
+      description: 'What did we build, and how?',
+    }),
+    defineField({
+      name: 'result',
+      title: 'Case study: Result',
+      type: 'text',
+      rows: 3,
+      description: 'Outcome for the client (time saved, simpler process, metrics…)',
+    }),
+    defineField({
+      name: 'testimonial',
+      title: 'Testimonial',
+      type: 'object',
+      fields: [
+        defineField({ name: 'quote', title: 'Quote', type: 'text', rows: 3 }),
+        defineField({ name: 'author', title: 'Author', type: 'string' }),
+        defineField({ name: 'source', title: 'Source', type: 'string', description: 'e.g. "Google review"' }),
+      ],
     }),
     defineField({
       name: 'technologies',

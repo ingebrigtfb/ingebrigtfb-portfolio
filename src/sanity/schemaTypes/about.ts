@@ -5,6 +5,13 @@ export const aboutType = defineType({
   title: 'About Section',
   type: 'document',
   fields: [
+    // Required by @sanity/document-internationalization: stores the document's language
+    defineField({
+      name: 'language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
     defineField({
       name: 'passionateTitle',
       title: 'Passionate Title',

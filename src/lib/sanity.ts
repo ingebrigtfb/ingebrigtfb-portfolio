@@ -18,6 +18,7 @@ export function urlFor(source: any) {
 // Project type interface
 export interface Project {
   _id: string
+  slug: string
   title: string
   category: string
   description: string
@@ -25,14 +26,28 @@ export interface Project {
   website: string
   github?: string
   image?: {
-    asset: {
-      _ref: string
+    asset?: {
+      _id?: string
+      url?: string
     }
     alt?: string
   }
   featured: boolean
   nordcode: boolean
   order?: number
+  language?: string | null
+  location?: string
+  launched?: string
+  updates?: Array<{ _key?: string; date: string; text: string }>
+  // Case study fields (optional)
+  challenge?: string
+  approach?: string
+  result?: string
+  testimonial?: {
+    quote?: string
+    author?: string
+    source?: string
+  }
 }
 
 // Technical Expertise type interface
@@ -59,3 +74,9 @@ export interface About {
   }>
   __i18n_lang?: string
 } 
+/** Resolve a project's image URL, with local fallbacks for projects without a CMS image. */
+export function projectImageSrc(project: Pick<Project, 'title' | 'image'>): string | null {
+  if (project.image?.asset?.url) return project.image.asset.url
+  if (project.title === 'Olav Solberg AS') return '/olavsolberg.png'
+  return null
+}

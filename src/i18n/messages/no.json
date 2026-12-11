@@ -3,88 +3,126 @@
     "home": "Hjem",
     "about": "Om meg",
     "work": "Arbeid",
-    "services": "Tjenester",
     "contact": "Kontakt"
   },
   "hero": {
-    "greeting": "Hei, jeg er",
-    "name": "Ingebrigt",
-    "title": "Web/App Utvikler",
-    "description": "En lidenskapelig utvikler med mål om å skape digtale løsninger som gjør en forskjell.",
-    "getInTouch": "Ta Kontakt",
-    "viewWork": "Se Mitt Arbeid"
-  },
-  "about": {
-    "title": "Om",
-    "subtitle": "Meg",
-    "description1": "Hei, jeg er Ingebrigt, en frontend-utvikler og medgründer av Nordcode AS. Jeg studerte frontend-utvikling på Noroff Fagskole i Bergen og har erfaring med å bygge moderne webløsninger, hovedsakelig på frontend, men jeg liker også å dykke ned i backend når det trengs.",
-    "description2": "Utenom koding er jeg lidenskapelig opptatt av trening og utholdenhetssport, og jeg elsker å tilbringe tid i naturen. Enten det er løping, svømming eller fotturer, jeg er alltid klar for en utfordring som rydder tankene og får kroppen i bevegelse.",
-    "passionateTitle": "Lidenskapelig",
-    "passionateSubtitle": "utvikler",
-    "technicalTitle": "Teknisk",
-    "technicalSubtitle": "Ekspertise",
-    "experience": "År med Erfaring",
-    "projects": "Fullførte Prosjekter",
-    "clients": "Fornøyde Kunder",
-    "technologies": "Teknologier"
+    "name": "Ingebrigt Furnes Bøe",
+    "line": "Jeg lager nettsider, apper og systemer for bedrifter, og blir med videre etter lansering.",
+    "cta": "Send meg en e-post",
+    "portraitAlt": "Portrett av Ingebrigt Furnes Bøe"
   },
   "work": {
-    "title": "Nylig utført",
-    "subtitle": "arbeid",
-    "description": "Mine nyeste prosjekter, der noen er i samarbeid med Nordcode AS.",
-    "viewAll": "Se Alle Prosjekter",
-    "visitWebsite": "Besøk Nettside"
+    "heading": "Nettsider, apper og systemer for bedrifter fra Bergen til Nuuk.",
+    "intro": "Sammen med teamet i Nordcode designer og bygger jeg alt fra nettsider til apper og interne systemer, tilpasset hvordan bedriften din faktisk jobber. Etter lansering er vi fortsatt her, og fikser og bygger videre når du trenger det.",
+    "viewProject": "Se prosjektet",
+    "viewAll": "Se alle prosjekter",
+    "launched": "Lansert",
+    "after": "Etterpå",
+    "reviewSource": "Google-anmeldelse",
+    "indexTitle": "Alle prosjekter",
+    "indexDescription": "Alt jeg har vært med på å bygge, de fleste sammen med Nordcode."
   },
-  "services": {
-    "title": "Tjenester",
-    "subtitle": "jeg utfører",
-    "description": "Jeg tilbyr omfattende utviklingstjenester for å hjelpe deg med å realisere dine digitale drømer.",
-    "frontend": {
-      "title": "Frontend Utvikling",
-      "description": "Skaper responsive, interaktive brukergrensesnitt med moderne rammeverk og beste praksis."
+  "reviews": [
+    {
+      "match": "Wolff",
+      "quote": "Så utrolig fornøyd med både service og nettsiden, anbefales på det varmeste.",
+      "author": "Catharina Wolff",
+      "company": "Wolff Design"
     },
-    "backend": {
-      "title": "Backend Utvikling",
-      "description": "Bygger robuste server-side applikasjoner, APIer og databaseløsninger."
+    {
+      "match": "Fotspor",
+      "quote": "Vi er veldig fornøyd med utforming og oppfølging av vår nettside.",
+      "author": "Fotspor Film",
+      "company": "Fotspor Film"
     },
-    "fullstack": {
-      "title": "Full-Stack Løsninger",
-      "description": "Ende-til-ende utvikling fra konsept til deployment og vedlikehold."
-    },
-    "consulting": {
-      "title": "Teknisk Rådgivning",
-      "description": "Strategisk veiledning om teknologivalg, arkitektur og utviklingsprosesser."
+    {
+      "match": "Work Work",
+      "quote": "Svært fornøyd med nettside og kontinuerlig oppfølging.",
+      "author": "Work-Work Team",
+      "company": "Work Work AS"
     }
+  ],
+  "reviewsHeading": "Fra kundene",
+  "about": {
+    "heading": "Om meg",
+    "body": [
+      "Jeg er utvikler og medgründer av Nordcode AS, der jeg også er styreleder. Vi er et lite team i Bergen som lager nettsider, apper og systemer, for alt fra barer og et interiørdesignbyrå til et hyttefelt og en turoperatør på Grønland.",
+      "Jeg studerte frontend-utvikling ved Noroff. Når jeg ikke jobber, løper, svømmer eller går jeg i fjellet, og fisker ørret når jeg får sjansen."
+    ],
+    "photos": [
+      {
+        "src": "/photos/backyard-ultra.jpg",
+        "alt": "Ingebrigt løper opp en skogssti i regnjakke under et backyard ultra-løp",
+        "caption": "Backyard ultra"
+      },
+      {
+        "src": "/photos/presenting.jpg",
+        "alt": "Ingebrigt holder en presentasjon foran en skjerm i et møterom",
+        "caption": "Presentasjon"
+      },
+      {
+        "src": "/photos/ironman-belgrade.jpg",
+        "alt": "Ingebrigt i mål på Ironman 70.3 i Beograd",
+        "caption": "Ironman 70.3, Beograd"
+      },
+      {
+        "src": "/photos/trout-fishing.jpg",
+        "alt": "Ingebrigt med en ørret i en båt på et vann omgitt av fjell",
+        "caption": "Ørretfiske"
+      }
+    ]
   },
   "contact": {
-    "title": "Kom i kontakt",
-    "subtitle": "med meg",
-    "description": "Klar til å starte ditt neste prosjekt? La oss diskutere hvordan vi kan jobbe sammen for å skape noe fantastisk.",
-    "getInTouch": "Ta Kontakt",
-    "email": "E-post",
-    "location": "Lokasjon",
-    "locationValue": "Bergen, Norge",
+    "heading": "Har du et prosjekt?",
+    "body": "Fortell kort hva du trenger, så tar jeg kontakt.",
+    "copy": "Kopier",
+    "copied": "Kopiert",
     "form": {
-      "name": "Ditt Navn",
-      "email": "Din E-post",
-      "message": "Din Melding",
-      "send": "Send Melding",
-      "sending": "Sender...",
-      "success": "Melding sendt! Jeg kommer tilbake til deg snart.",
+      "name": "Navn",
+      "email": "E-post",
+      "projectType": "Hva gjelder det?",
+      "types": {
+        "website": "Nettside",
+        "app": "App",
+        "system": "System eller integrasjon",
+        "followup": "Hjelp med noe eksisterende",
+        "other": "Noe annet"
+      },
+      "message": "Melding",
+      "send": "Send",
+      "sending": "Sender…",
+      "success": "Takk! Jeg tar kontakt så snart jeg kan.",
       "error": {
-        "required": "Alle felt er påkrevd",
-        "network": "Nettverksfeil. Vennligst prøv igjen."
+        "required": "Fyll inn navn, e-post og en melding.",
+        "invalid": "Sjekk at e-postadressen er riktig.",
+        "server": "Noe gikk galt. Send meg gjerne en e-post direkte.",
+        "network": "Nettverksfeil. Prøv igjen."
       }
     }
   },
   "footer": {
-    "copyright": "Alle rettigheter reservert.",
-    "madeWith": "Laget med",
-    "and": "og"
+    "copyright": "Ingebrigt Furnes Bøe"
+  },
+  "caseStudy": {
+    "back": "Alle prosjekter",
+    "challenge": "Utgangspunktet",
+    "approach": "Det vi laget",
+    "result": "Resultatet",
+    "stack": "Laget med",
+    "visitWebsite": "Besøk nettsiden",
+    "sourceCode": "Kildekode",
+    "builtWith": "Laget sammen med Nordcode AS.",
+    "nextProject": "Neste prosjekt",
+    "launched": "Lansert",
+    "after": "Etterpå"
   },
   "language": {
-    "switch": "Bytt Språk",
+    "switch": "Bytt språk",
     "english": "English",
     "norwegian": "Norsk"
+  },
+  "meta": {
+    "title": "Ingebrigt Furnes Bøe – Utvikler i Nordcode",
+    "description": "Utvikler og medgründer av Nordcode AS i Bergen. Jeg lager nettsider, apper og systemer for bedrifter, og blir med videre etter lansering."
   }
-} 
+}

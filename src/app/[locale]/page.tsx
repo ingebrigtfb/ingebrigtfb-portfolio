@@ -1,47 +1,27 @@
-'use client'
+import { setRequestLocale } from 'next-intl/server'
+import HeroSection from '@/components/sections/HeroSection'
+import WorkSection from '@/components/sections/WorkSection'
+import AboutSection from '@/components/sections/AboutSection'
+import ContactSection from '@/components/sections/ContactSection'
+import Footer from '@/components/sections/Footer'
+import { getAllProjects } from '@/lib/sanity-queries'
 
-import { useState, useEffect } from 'react'
-import HeroSection from '../../components/sections/HeroSection'
-import AboutSection from '../../components/sections/AboutSection'
-import WorkSection from '../../components/sections/WorkSection'
-import ServicesSection from '../../components/sections/ServicesSection'
-import ContactSection from '../../components/sections/ContactSection'
-import Footer from '../../components/sections/Footer'
+export const revalidate = 60
 
-export default function HomePage() {
-  const [, setActiveSection] = useState('hero')
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['hero', 'about', 'work', 'services', 'contact']
-      const scrollPosition = window.scrollY + 100
-
-      for (const section of sections) {
-        const element = document.getElementById(section)
-        if (element) {
-          const offsetTop = element.offsetTop
-          const offsetBottom = offsetTop + element.offsetHeight
-
-          if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) {
-            setActiveSection(section)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const projects = await getAllProjects(locale)
 
   return (
-    <main className="min-h-screen">
-      <HeroSection />
-      <AboutSection />
-      <WorkSection />
-      <ServicesSection />
-      <ContactSection />
+    <>
+      <main>
+        <HeroSection />
+        <WorkSection projects={projects} />
+        <AboutSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
-} 
+}

@@ -7,13 +7,13 @@
   },
   "hero": {
     "name": "Ingebrigt Furnes Bøe",
-    "line": "I build websites for small businesses, and I stay on after launch.",
+    "line": "I build websites, apps and systems for businesses, and I stay on after launch.",
     "cta": "Email me",
     "portraitAlt": "Portrait of Ingebrigt Furnes Bøe"
   },
   "work": {
-    "heading": "Websites for businesses from Bergen to Nuuk.",
-    "intro": "With the team at Nordcode I design and build the site, and set it up so you can change the content yourself. After launch we are still around to fix things and keep building when you need it.",
+    "heading": "Websites, apps and systems for businesses from Bergen to Nuuk.",
+    "intro": "With the team at Nordcode I design and build everything from websites to apps and internal systems, shaped around how your business actually works. After launch we are still around to fix things and keep building when you need it.",
     "viewProject": "View project",
     "viewAll": "See all projects",
     "launched": "Launched",
@@ -46,7 +46,7 @@
   "about": {
     "heading": "About",
     "body": [
-      "I'm a developer and co-founder of Nordcode AS, where I'm also chairman. We are a small team in Bergen that has built websites for bars, an interior design studio, a cabin development and a tour operator in Greenland.",
+      "I'm a developer and co-founder of Nordcode AS, where I'm also chairman. We are a small team in Bergen building websites, apps and systems for everyone from bars and an interior design studio to a cabin development and a tour operator in Greenland.",
       "I studied frontend development at Noroff. When I am not working I run, swim or hike, and fish for trout when I get the chance."
     ],
     "photos": [
@@ -82,10 +82,10 @@
       "email": "Email",
       "projectType": "What is it about?",
       "types": {
-        "website": "A new website",
-        "cms": "Content management",
-        "app": "Web app",
-        "followup": "Help with an existing site",
+        "website": "A website",
+        "app": "An app",
+        "system": "A system or integration",
+        "followup": "Help with something existing",
         "other": "Something else"
       },
       "message": "Message",
@@ -123,6 +123,6 @@
   },
   "meta": {
     "title": "Ingebrigt Furnes Bøe – Developer at Nordcode",
-    "description": "Developer and co-founder of Nordcode AS in Bergen. I build fast, editor-friendly websites with Next.js and Sanity, with continuous follow-up after launch."
+    "description": "Developer and co-founder of Nordcode AS in Bergen. I build websites, apps and systems for businesses, and I stay on after launch."
   }
 }

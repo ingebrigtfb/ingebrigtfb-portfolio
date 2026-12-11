@@ -7,13 +7,13 @@
   },
   "hero": {
     "name": "Ingebrigt Furnes Bøe",
-    "line": "Jeg lager nettsider for små bedrifter, og blir med videre etter lansering.",
+    "line": "Jeg lager nettsider, apper og systemer for bedrifter, og blir med videre etter lansering.",
     "cta": "Send meg en e-post",
     "portraitAlt": "Portrett av Ingebrigt Furnes Bøe"
   },
   "work": {
-    "heading": "Nettsider for bedrifter fra Bergen til Nuuk.",
-    "intro": "Sammen med teamet i Nordcode designer og bygger jeg nettsiden, og setter den opp så du kan endre innholdet selv. Etter lansering er vi fortsatt her, og fikser og bygger videre når du trenger det.",
+    "heading": "Nettsider, apper og systemer for bedrifter fra Bergen til Nuuk.",
+    "intro": "Sammen med teamet i Nordcode designer og bygger jeg alt fra nettsider til apper og interne systemer, tilpasset hvordan bedriften din faktisk jobber. Etter lansering er vi fortsatt her, og fikser og bygger videre når du trenger det.",
     "viewProject": "Se prosjektet",
     "viewAll": "Se alle prosjekter",
     "launched": "Lansert",
@@ -46,7 +46,7 @@
   "about": {
     "heading": "Om meg",
     "body": [
-      "Jeg er utvikler og medgründer av Nordcode AS, der jeg også er styreleder. Vi er et lite team i Bergen som har laget nettsider for barer, et interiørdesignbyrå, et hyttefelt og en turoperatør på Grønland.",
+      "Jeg er utvikler og medgründer av Nordcode AS, der jeg også er styreleder. Vi er et lite team i Bergen som lager nettsider, apper og systemer, for alt fra barer og et interiørdesignbyrå til et hyttefelt og en turoperatør på Grønland.",
       "Jeg studerte frontend-utvikling ved Noroff. Når jeg ikke jobber, løper, svømmer eller går jeg i fjellet, og fisker ørret når jeg får sjansen."
     ],
     "photos": [
@@ -82,10 +82,10 @@
       "email": "E-post",
       "projectType": "Hva gjelder det?",
       "types": {
-        "website": "Ny nettside",
-        "cms": "Publiseringsløsning",
-        "app": "Webapp",
-        "followup": "Hjelp med en eksisterende side",
+        "website": "Nettside",
+        "app": "App",
+        "system": "System eller integrasjon",
+        "followup": "Hjelp med noe eksisterende",
         "other": "Noe annet"
       },
       "message": "Melding",
@@ -123,6 +123,6 @@
   },
   "meta": {
     "title": "Ingebrigt Furnes Bøe – Utvikler i Nordcode",
-    "description": "Utvikler og medgründer av Nordcode AS i Bergen. Jeg bygger raske nettsider som er enkle å oppdatere, med Next.js og Sanity, og følger opp etter lansering."
+    "description": "Utvikler og medgründer av Nordcode AS i Bergen. Jeg lager nettsider, apper og systemer for bedrifter, og blir med videre etter lansering."
   }
 }

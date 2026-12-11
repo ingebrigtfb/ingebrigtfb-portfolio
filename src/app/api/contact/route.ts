@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer'
 export const runtime = 'nodejs'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const PROJECT_TYPES = ['website', 'cms', 'app', 'followup', 'other']
+const PROJECT_TYPES = ['website', 'app', 'system', 'followup', 'other']
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)

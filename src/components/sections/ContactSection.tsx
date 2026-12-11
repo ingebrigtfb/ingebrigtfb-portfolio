@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
-const PROJECT_TYPES = ['website', 'cms', 'app', 'followup', 'other'] as const
+const PROJECT_TYPES = ['website', 'app', 'system', 'followup', 'other'] as const
 type ProjectType = (typeof PROJECT_TYPES)[number]
 type Status = { state: 'idle' | 'sending' | 'success' | 'error'; error?: string }
 

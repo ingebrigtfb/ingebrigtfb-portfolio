@@ -41,7 +41,7 @@ export default async function WorkIndexPage({ params }: { params: Params }) {
                   href={`/${locale}/work/${project.slug}`}
                   className="group grid grid-cols-[1fr_auto] items-center gap-6 py-6 sm:grid-cols-[1fr_12rem_8rem]"
                 >
-                  <span className="text-2xl font-bold tracking-[-0.02em] group-hover:text-accent lg:text-3xl">{project.title}</span>
+                  <span className="text-2xl font-bold tracking-[-0.02em] group-hover:underline group-hover:decoration-accent group-hover:decoration-[3px] group-hover:underline-offset-[6px] lg:text-3xl">{project.title}</span>
                   <span className="hidden text-muted sm:block">{meta}</span>
                   <span className="relative block h-12 w-20 overflow-hidden rounded border border-line bg-white sm:h-16 sm:w-full">
                     <ProjectCover project={project} sizes="128px" />

@@ -41,7 +41,8 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
         const next = cards[i + 1]
         if (!next) return
         gsap.to(card.querySelector('[data-card-inner]'), {
-          scale: 0.94,
+          scale: 0.92,
+          filter: 'brightness(0.6)',
           ease: 'none',
           scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
         })
@@ -51,88 +52,98 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
   }, [])
 
   return (
-    <section ref={sectionRef} id="work" className="container mx-auto scroll-mt-16 border-t border-line px-6 py-20 lg:px-8 lg:py-28">
-      <h2 className="max-w-4xl text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.025em]">
-        {t('heading')}
-      </h2>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{t('intro')}</p>
+    <section ref={sectionRef} id="work" className="scroll-mt-16 bg-ink py-24 text-ground lg:py-36">
+      <div className="container mx-auto px-6 lg:px-8">
+        <h2 className="max-w-5xl text-[clamp(2.5rem,6.2vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+          {t('heading')}
+        </h2>
+        <p className="mt-8 max-w-xl text-lg leading-relaxed text-ground/60">{t('intro')}</p>
 
-      <ol className="mt-14 flex flex-col gap-6 lg:mt-20 lg:gap-[10vh]">
-        {shown.map((project, i) => {
-          const review = reviewFor(project.title, reviews)
-          const launched = formatMonth(project.launched, locale)
-          const meta = [project.location, launched && `${t('launched')} ${launched}`].filter(Boolean).join(' · ')
-          return (
-            <li key={project._id} data-card className="lg:sticky" style={{ top: `calc(5rem + ${i * 1.25}rem)` }}>
-              <article
-                data-card-inner
-                className="grid origin-top overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-12"
-              >
-                <div className="flex flex-col gap-6 p-7 lg:col-span-5 lg:p-10">
-                  <div>
-                    <h3 className="text-3xl font-bold tracking-[-0.02em] lg:text-4xl">
-                      <Link href={`/${locale}/work/${project.slug}`} className="hover:text-accent">
-                        {project.title}
-                      </Link>
-                    </h3>
-                    {meta && <p className="mt-2 text-muted">{meta}</p>}
+        <ol className="mt-16 flex flex-col gap-6 lg:mt-24 lg:gap-[10vh]">
+          {shown.map((project, i) => {
+            const review = reviewFor(project.title, reviews)
+            const launched = formatMonth(project.launched, locale)
+            const meta = [project.location, launched && `${t('launched')} ${launched}`].filter(Boolean).join(' · ')
+            return (
+              <li key={project._id} data-card className="lg:sticky" style={{ top: `calc(5rem + ${i * 1.25}rem)` }}>
+                <article
+                  data-card-inner
+                  className="group grid origin-top overflow-hidden rounded-3xl bg-[#1E1E1E] ring-1 ring-white/10 lg:grid-cols-12"
+                >
+                  <div className="flex flex-col gap-6 p-7 lg:col-span-5 lg:p-11">
+                    <div>
+                      <h3 className="text-[clamp(2rem,3.4vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
+                        <Link href={`/${locale}/work/${project.slug}`} className="transition-colors hover:text-accent">
+                          {project.title}
+                        </Link>
+                      </h3>
+                      {meta && <p className="mt-3 text-ground/60">{meta}</p>}
+                    </div>
+
+                    <p className="line-clamp-4 text-lg leading-relaxed text-ground/80">{project.challenge || project.description}</p>
+
+                    {review && (
+                      <figure className="border-l-4 border-accent pl-4">
+                        <blockquote className="text-lg font-medium leading-snug">“{review.quote}”</blockquote>
+                        <figcaption className="mt-2 text-sm text-ground/60">
+                          {review.author}, {t('reviewSource')}
+                        </figcaption>
+                      </figure>
+                    )}
+
+                    {project.updates && project.updates.length > 0 && (
+                      <div>
+                        <p className="mb-2 font-bold text-accent">{t('after')}</p>
+                        <ul className="space-y-1.5 text-sm">
+                          {project.updates.slice(0, 4).map((u) => (
+                            <li key={u._key ?? u.date + u.text} className="flex gap-3">
+                              <span className="w-20 shrink-0 text-ground/50">{formatMonth(u.date, locale)}</span>
+                              <span>{u.text}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <Link
+                      href={`/${locale}/work/${project.slug}`}
+                      className="mt-auto inline-flex items-center gap-3 self-start font-bold"
+                    >
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-ink transition-transform duration-300 group-hover:translate-x-1">
+                        →
+                      </span>
+                      {t('viewProject')}
+                    </Link>
                   </div>
 
-                  <p className="line-clamp-4 leading-relaxed">{project.challenge || project.description}</p>
-
-                  {review && (
-                    <figure className="border-l-2 border-ink pl-4">
-                      <blockquote className="text-lg leading-snug">“{review.quote}”</blockquote>
-                      <figcaption className="mt-2 text-sm text-muted">
-                        {review.author}, {t('reviewSource')}
-                      </figcaption>
-                    </figure>
-                  )}
-
-                  {project.updates && project.updates.length > 0 && (
-                    <div>
-                      <p className="mb-2 text-sm font-bold">{t('after')}</p>
-                      <ul className="space-y-1 text-sm">
-                        {project.updates.slice(0, 4).map((u) => (
-                          <li key={u._key ?? u.date + u.text} className="flex gap-3">
-                            <span className="w-20 shrink-0 text-accent">{formatMonth(u.date, locale)}</span>
-                            <span>{u.text}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  <div className="relative aspect-[16/10] overflow-hidden lg:col-span-7 lg:m-3 lg:ml-0 lg:rounded-2xl">
+                    <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                      <ProjectCover project={project} sizes="(max-width: 1024px) 100vw, 58vw" />
                     </div>
-                  )}
+                  </div>
+                </article>
+              </li>
+            )
+          })}
+        </ol>
 
-                  <Link href={`/${locale}/work/${project.slug}`} className="text-link mt-auto self-start">
-                    {t('viewProject')}
-                  </Link>
-                </div>
+        {unmatchedReviews.length > 0 && (
+          <div className="mt-24 grid gap-10 md:grid-cols-3 lg:mt-32">
+            {unmatchedReviews.map((review) => (
+              <figure key={review.author} className="border-l-4 border-accent pl-5">
+                <blockquote className="text-xl font-medium leading-snug lg:text-2xl">“{review.quote}”</blockquote>
+                <figcaption className="mt-3 text-sm text-ground/60">
+                  {review.author === review.company ? review.author : `${review.author}, ${review.company}`}. {t('reviewSource')}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
 
-                <div className="relative aspect-[16/10] border-t border-line lg:col-span-7 lg:border-l lg:border-t-0">
-                  <ProjectCover project={project} sizes="(max-width: 1024px) 100vw, 58vw" />
-                </div>
-              </article>
-            </li>
-          )
-        })}
-      </ol>
-
-      {unmatchedReviews.length > 0 && (
-        <div className="mt-20 grid gap-8 md:grid-cols-2 lg:mt-28">
-          {unmatchedReviews.map((review) => (
-            <figure key={review.author} className="border-l-2 border-ink pl-4">
-              <blockquote className="text-lg leading-snug">“{review.quote}”</blockquote>
-              <figcaption className="mt-2 text-sm text-muted">
-                {review.author === review.company ? review.author : `${review.author}, ${review.company}`}. {t('reviewSource')}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-
-      <Link href={`/${locale}/work`} className="text-link mt-14 inline-block text-lg">
-        {t('viewAll')}
-      </Link>
+        <Link href={`/${locale}/work`} className="text-link mt-16 inline-block text-lg font-bold">
+          {t('viewAll')}
+        </Link>
+      </div>
     </section>
   )
 }

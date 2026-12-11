@@ -26,8 +26,8 @@
   }
 
   ::selection {
-    background: theme('colors.ink');
-    color: theme('colors.ground');
+    background: theme('colors.accent');
+    color: theme('colors.ink');
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -45,6 +45,6 @@
 /* Body links: plain underline that tightens on hover */
 @layer components {
   .text-link {
-    @apply underline decoration-1 underline-offset-[0.2em] transition-colors hover:text-accent;
+    @apply underline decoration-2 underline-offset-[0.22em] transition-colors hover:decoration-accent;
   }
 }

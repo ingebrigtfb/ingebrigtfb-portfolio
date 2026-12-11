@@ -8,12 +8,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // One ground, one ink, one accent (used only for links and dates)
-        ground: '#F6F6F4',
-        ink: '#141414',
+        // Ground and ink, plus one signature colour: the orange of the boat in the fishing photo
+        ground: '#F4F3EF',
+        ink: '#121212',
         muted: '#6B6B6B',
-        line: '#DEDEDA',
-        accent: '#B3261E',
+        line: '#DDDCD6',
+        accent: '#FF5B1A',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],

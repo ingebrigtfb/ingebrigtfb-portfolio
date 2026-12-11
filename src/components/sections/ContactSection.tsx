@@ -9,7 +9,7 @@ type ProjectType = (typeof PROJECT_TYPES)[number]
 type Status = { state: 'idle' | 'sending' | 'success' | 'error'; error?: string }
 
 const fieldClass =
-  'mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text-base transition-colors focus:border-ink focus:outline-none'
+  'mt-2 w-full rounded-xl border-2 border-transparent bg-ground px-4 py-3 text-base text-ink transition-colors focus:border-ink focus:outline-none'
 
 export default function ContactSection() {
   const t = useTranslations('contact')
@@ -60,16 +60,16 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="container mx-auto scroll-mt-16 border-t border-line px-6 py-20 lg:px-8 lg:py-28">
-      <div className="grid gap-14 lg:grid-cols-12">
+    <section id="contact" className="scroll-mt-16 bg-accent py-24 text-ink lg:py-36">
+      <div className="container mx-auto grid gap-14 px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
-          <h2 className="text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.025em]">{t('heading')}</h2>
-          <p className="mt-6 text-lg text-muted">{t('body')}</p>
-          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-lg">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-link break-all">
+          <h2 className="text-[clamp(3rem,7.5vw,7rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">{t('heading')}</h2>
+          <p className="mt-8 max-w-sm text-xl font-medium">{t('body')}</p>
+          <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-xl font-bold lg:text-2xl">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="break-all underline decoration-2 underline-offset-[0.2em] hover:decoration-4">
               {CONTACT_EMAIL}
             </a>
-            <button type="button" onClick={copyEmail} className="text-sm text-muted hover:text-ink" aria-live="polite">
+            <button type="button" onClick={copyEmail} className="rounded-full border-2 border-ink px-3 py-1 text-sm font-bold hover:bg-ink hover:text-accent" aria-live="polite">
               {copied ? t('copied') : t('copy')}
             </button>
           </p>
@@ -77,7 +77,7 @@ export default function ContactSection() {
 
         <form onSubmit={submit} noValidate className="relative lg:col-span-6 lg:col-start-7">
           {status.state === 'success' ? (
-            <p role="status" className="text-2xl leading-snug">
+            <p role="status" className="rounded-3xl bg-ink p-10 text-3xl font-bold leading-snug text-accent">
               {t('form.success')}
             </p>
           ) : (
@@ -90,8 +90,8 @@ export default function ContactSection() {
                     return (
                       <label
                         key={type}
-                        className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-                          active ? 'border-ink bg-ink text-ground' : 'border-line bg-white hover:border-ink'
+                        className={`cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
+                          active ? 'border-ink bg-ink text-accent' : 'border-ink/25 hover:border-ink'
                         }`}
                       >
                         <input
@@ -137,11 +137,11 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={status.state === 'sending'}
-                  className="rounded-full bg-ink px-8 py-3 font-bold text-ground transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60"
+                  className="rounded-full bg-ink px-9 py-4 text-lg font-bold text-accent transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60"
                 >
                   {status.state === 'sending' ? t('form.sending') : t('form.send')}
                 </button>
-                <p role="alert" className="text-sm text-accent">
+                <p role="alert" className="font-bold">
                   {status.state === 'error' ? status.error : ''}
                 </p>
               </div>

@@ -111,7 +111,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                   <ul className="mt-3 divide-y divide-line border-y border-line">
                     {project.updates.map((u) => (
                       <li key={u._key ?? u.date + u.text} className="flex gap-6 py-3">
-                        <span className="w-24 shrink-0 text-accent">{formatMonth(u.date, locale)}</span>
+                        <span className="w-24 shrink-0 font-bold">{formatMonth(u.date, locale)}</span>
                         <span>{u.text}</span>
                       </li>
                     ))}
@@ -151,7 +151,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           {next && next.slug !== project.slug && (
             <p className="mt-20 border-t border-line pt-8">
               <span className="block text-sm text-muted">{t('nextProject')}</span>
-              <Link href={`/${locale}/work/${next.slug}`} className="text-2xl font-bold hover:text-accent lg:text-3xl">
+              <Link href={`/${locale}/work/${next.slug}`} className="text-link text-2xl font-bold lg:text-3xl">
                 {next.title} →
               </Link>
             </p>

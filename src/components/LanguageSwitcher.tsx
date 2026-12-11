@@ -13,7 +13,7 @@ export default function LanguageSwitcher() {
   const href = pathname.replace(/^\/(no|en)(?=\/|$)/, `/${other}`)
 
   return (
-    <Link href={href} hrefLang={other === 'no' ? 'nb' : 'en'} className="hover:text-accent">
+    <Link href={href} hrefLang={other === 'no' ? 'nb' : 'en'} className="hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-[6px]">
       {other === 'no' ? t('norwegian') : t('english')}
     </Link>
   )

@@ -6,6 +6,8 @@ import { languageAlternates, siteUrl } from '@/lib/site'
 import { notFound } from 'next/navigation'
 import { locales } from '@/i18n/config'
 import ConditionalNavigation from '@/components/ConditionalNavigation'
+import JsonLd from '@/components/JsonLd'
+import { siteGraph } from '@/lib/structured-data'
 import "../globals.css"
 
 const sans = Schibsted_Grotesk({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-sans" })
@@ -29,7 +31,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Ingebrigt Furnes Bøe',
       locale: locale === 'no' ? 'nb_NO' : 'en_US',
       type: 'website',
-      images: [{ url: '/ingebrigt2.png' }],
     },
   }
 }
@@ -57,6 +58,7 @@ export default async function LocaleLayout({
     <html lang={locale === 'no' ? 'nb' : locale}>
       <body className={`${sans.className} ${sans.variable} antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <JsonLd data={siteGraph(locale)} />
           <ConditionalNavigation />
           {children}
         </NextIntlClientProvider>

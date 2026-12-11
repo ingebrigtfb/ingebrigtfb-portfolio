@@ -1,6 +1,6 @@
 import { locales } from '@/i18n/config'
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ingebrigtfb-portfolio.vercel.app').replace(/\/$/, '')
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ingebrigtfb.no').replace(/\/$/, '')
 
 /** hreflang alternates for a locale-independent path, e.g. "/work/foo" or "" for home. */
 export function languageAlternates(path: string = '') {

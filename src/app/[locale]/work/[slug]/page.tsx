@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Footer from '@/components/sections/Footer'
+import JsonLd from '@/components/JsonLd'
+import { projectWork } from '@/lib/structured-data'
 import { getAllProjects, getProjectBySlug } from '@/lib/sanity-queries'
 import { projectImageAspect, projectImageSrc } from '@/lib/sanity'
 import { formatMonth, Review, reviewFor } from '@/lib/format'
@@ -80,6 +82,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   return (
     <>
+      <JsonLd data={projectWork(project, locale, image)} />
       <main className="container mx-auto px-6 pb-24 pt-32 lg:px-8 lg:pt-44">
         <article className="max-w-5xl">
           <Link href={`/${locale}/work`} className="text-sm text-muted hover:text-ink">

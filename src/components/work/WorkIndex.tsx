@@ -14,7 +14,6 @@ if (typeof window !== 'undefined') {
 
 type Filter = { key: string; label: string; match: (p: Project) => boolean }
 
-const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function WorkIndex({ projects }: { projects: Project[] }) {
   const t = useTranslations('work')
@@ -111,13 +110,6 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
                 </span>
               ))}
             </span>
-            <sup
-              aria-hidden="true"
-              className="absolute top-[0.12em] font-serif italic font-normal tracking-normal text-[0.16em] text-blue-600"
-              data-intro
-            >
-              ({pad(projects.length)})
-            </sup>
           </h1>
 
           <p className="lg:max-w-sm lg:pb-[2vw] font-serif italic text-2xl lg:text-4xl leading-[1.1] text-gray-950" data-intro>
@@ -125,13 +117,9 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
           </p>
         </div>
 
-        <div className="mt-10 lg:mt-14 flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-8">
-          <span className="text-xs uppercase tracking-[0.2em] text-gray-500" data-intro>
-            {pad(visible.length)} / {pad(projects.length)}
-          </span>
+        <div className="mt-10 lg:mt-14 flex flex-wrap items-center gap-4 border-b border-gray-200 pb-8">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter" data-intro>
             {filters.map((f) => {
-              const count = projects.filter(f.match).length
               const isActive = f.key === currentFilter.key
               return (
                 <button
@@ -146,7 +134,6 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
                   }`}
                 >
                   {f.label}
-                  <span className={`tabular-nums text-xs ${isActive ? 'text-white/60' : 'text-gray-400'}`}>{pad(count)}</span>
                 </button>
               )
             })}
@@ -157,7 +144,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
       {/* ---------- Project list ---------- */}
       <section className="container mx-auto px-6 lg:px-8" onPointerLeave={() => setActive(null)}>
         <ol ref={listRef} className="group/list">
-          {visible.map((project, i) => {
+          {visible.map((project) => {
             const projectIndex = projects.indexOf(project)
             return (
               <li
@@ -178,12 +165,8 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
                     <ProjectCover project={project} sizes="100vw" />
                   </div>
 
-                  <span className="col-span-2 lg:col-span-1 self-start lg:self-center pt-2 lg:pt-0 font-mono text-xs text-gray-400 tabular-nums">
-                    {pad(i + 1)}
-                  </span>
-
                   {/* Title: sans rolls up into serif italic on hover */}
-                  <h2 className="col-span-10 lg:col-span-7 text-[clamp(2rem,5.2vw,5rem)] leading-[0.95] tracking-[-0.04em] font-semibold text-gray-950">
+                  <h2 className="col-span-12 lg:col-span-8 text-[clamp(2rem,5.2vw,5rem)] leading-[0.95] tracking-[-0.04em] font-semibold text-gray-950">
                     <span className="relative block overflow-hidden pb-[0.14em] -mb-[0.14em]">
                       <span className="block transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] lg:group-hover/row:-translate-y-[40%] lg:group-hover/row:opacity-0">
                         {project.title}
@@ -197,7 +180,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
                     </span>
                   </h2>
 
-                  <div className="col-span-10 col-start-3 lg:col-start-auto lg:col-span-3 flex flex-col gap-1.5 text-sm">
+                  <div className="col-span-12 lg:col-span-3 flex flex-col gap-1.5 text-sm">
                     <span className="flex items-center gap-2 text-gray-950">
                       {project.category}
                       {project.nordcode && (

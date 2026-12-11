@@ -107,7 +107,7 @@ export default function AboutSection({ aboutContent, technicalExpertise }: About
       <div className="container relative mx-auto px-6 lg:px-8">
         {/* ---------- Label ---------- */}
         <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-6 text-xs uppercase tracking-[0.2em] text-white/50 lg:mb-16">
-          <span>[ 01 — {t('label')} ]</span>
+          <span>[ {t('label')} ]</span>
           <span>Ingebrigt Furnes Bøe</span>
         </div>
 

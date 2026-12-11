@@ -65,25 +65,78 @@
     "headingB": "work"
   },
   "services": {
-    "title": "Services",
-    "subtitle": "I Do",
-    "description": "I offer comprehensive development services to help bring your digital vision to life.",
-    "frontend": {
-      "title": "Frontend Development",
-      "description": "Creating responsive, interactive user interfaces with modern frameworks and best practices."
-    },
-    "backend": {
-      "title": "Backend Development",
-      "description": "Building robust server-side applications, APIs, and database solutions."
-    },
-    "fullstack": {
-      "title": "Full-Stack Solutions",
-      "description": "End-to-end development from concept to deployment and maintenance."
-    },
-    "consulting": {
-      "title": "Technical Consulting",
-      "description": "Strategic guidance on technology choices, architecture, and development processes."
-    }
+    "label": "Services",
+    "headingA": "From first sketch",
+    "headingB": "to long after launch.",
+    "intro": "One team for design, development and the follow-up — so you never have to coordinate freelancers or chase a developer.",
+    "includes": "Included",
+    "items": [
+      {
+        "key": "websites",
+        "title": "Websites",
+        "description": "Fast, custom-built websites designed around your brand — built to load quickly, rank well and turn visitors into customers.",
+        "points": [
+          "Design in Figma",
+          "Development in Next.js & React",
+          "Responsive and accessible",
+          "SEO fundamentals"
+        ]
+      },
+      {
+        "key": "cms",
+        "title": "Content management",
+        "description": "Update texts, images and pages yourself, without calling a developer every time something changes.",
+        "points": [
+          "Sanity or WordPress",
+          "Editor training",
+          "Multi-language content",
+          "Image and media handling"
+        ]
+      },
+      {
+        "key": "apps",
+        "title": "Web apps & systems",
+        "description": "Admin tools, menus, booking flows and integrations tailored to how your business actually works.",
+        "points": [
+          "Custom dashboards",
+          "Forms and email",
+          "Databases with Firebase",
+          "Third-party integrations"
+        ]
+      },
+      {
+        "key": "followup",
+        "title": "Follow-up & maintenance",
+        "description": "We don't disappear after launch. You get updates, improvements and a direct line to the people who built your site.",
+        "points": [
+          "Hosting and monitoring",
+          "Updates and security",
+          "Ongoing improvements",
+          "One direct contact person"
+        ],
+        "highlight": true
+      }
+    ],
+    "reviewsLabel": "What clients say",
+    "reviewsSource": "Google review",
+    "reviews": [
+      {
+        "quote": "So incredibly happy with both the service and the website — warmly recommended.",
+        "author": "Catharina Wolff",
+        "company": "Wolff Design"
+      },
+      {
+        "quote": "We're very happy with the design and follow-up of our website.",
+        "author": "Fotspor Film",
+        "company": "Fotspor Film"
+      },
+      {
+        "quote": "Very happy with the website and the ongoing follow-up.",
+        "author": "Work-Work Team",
+        "company": "Work Work AS"
+      }
+    ],
+    "difference": "Our difference"
   },
   "contact": {
     "title": "Let's",

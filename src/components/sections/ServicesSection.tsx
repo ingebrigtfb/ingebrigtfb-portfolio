@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,138 +9,192 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
 }
 
+type Service = {
+  key: string
+  title: string
+  description: string
+  points: string[]
+  highlight?: boolean
+}
+
+type Review = { quote: string; author: string; company: string }
+
 export default function ServicesSection() {
   const t = useTranslations('services')
   const sectionRef = useRef<HTMLElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
-  const servicesRef = useRef<HTMLDivElement>(null)
-
-  const services = [
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      ),
-      title: t('frontend.title'),
-      description: t('frontend.description'),
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-        </svg>
-      ),
-      title: t('backend.title'),
-      description: t('backend.description'),
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-        </svg>
-      ),
-      title: t('fullstack.title'),
-      description: t('fullstack.description'),
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
-      title: t('consulting.title'),
-      description: t('consulting.description'),
-    },
-  ]
+  const services = t.raw('items') as Service[]
+  const reviews = t.raw('reviews') as Review[]
+  const [open, setOpen] = useState<string>(services[0]?.key ?? '')
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const ctx = gsap.context(() => {
-      // Header animation
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        )
-      }
-
-      // Services stagger animation
-      if (servicesRef.current) {
-        const serviceItems = servicesRef.current.querySelectorAll('[data-service]')
-        gsap.fromTo(
-          serviceItems,
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: servicesRef.current,
-              start: 'top 75%',
-              once: true,
-            },
-          }
-        )
-      }
+      gsap.from('[data-heading-line]', {
+        yPercent: 110,
+        duration: 1.2,
+        ease: 'expo.out',
+        stagger: 0.1,
+        scrollTrigger: { trigger: '[data-heading]', start: 'top 85%', once: true },
+      })
+      gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 40,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        })
+      })
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={sectionRef} id="services" className="py-24 lg:py-32 bg-white">
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          {/* Section Header */}
-          <div ref={headerRef} className="text-center mb-16 lg:mb-20">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              {t('title')} <span className="text-blue-600">{t('subtitle')}</span>
-            </h2>
-            <div className="w-16 h-1 bg-blue-600 mx-auto rounded-full mb-6" />
-            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-              {t('description')}
+    <section ref={sectionRef} id="services" className="relative overflow-hidden bg-gray-950 py-24 text-white lg:py-40">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-0 h-[70vh] w-[70vh] rounded-full bg-blue-600/15 blur-[140px]"
+      />
+
+      <div className="container relative mx-auto px-6 lg:px-8">
+        {/* ---------- Label ---------- */}
+        <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-6 text-xs uppercase tracking-[0.2em] text-white/50 lg:mb-16">
+          <span>[ {t('label')} ]</span>
+          <span>Nordcode AS</span>
+        </div>
+
+        {/* ---------- Heading ---------- */}
+        <div className="mb-16 grid gap-10 lg:mb-24 lg:grid-cols-12 lg:items-end">
+          <h2
+            data-heading
+            className="text-[clamp(2.75rem,7vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.055em] lg:col-span-8"
+          >
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span data-heading-line className="block">
+                {t('headingA')}
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-[0.14em]">
+              <span
+                data-heading-line
+                className="block font-serif font-normal italic tracking-[-0.02em] text-blue-400"
+              >
+                {t('headingB')}
+              </span>
+            </span>
+          </h2>
+          <p data-rise className="text-lg leading-relaxed text-white/60 lg:col-span-4 lg:pb-4">
+            {t('intro')}
+          </p>
+        </div>
+
+        {/* ---------- Services (accordion) ---------- */}
+        <ul className="border-t border-white/10">
+          {services.map((service) => {
+            const isOpen = open === service.key
+            const panelId = `service-${service.key}`
+            return (
+              <li key={service.key} data-rise className="border-b border-white/10">
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpen(isOpen ? '' : service.key)}
+                    className="group flex w-full items-center justify-between gap-6 py-8 text-left lg:py-10"
+                  >
+                    <span
+                      className={`flex items-center gap-4 text-[clamp(1.9rem,4.2vw,4rem)] font-medium leading-none tracking-[-0.04em] transition-colors duration-500 ${
+                        isOpen ? 'text-white' : 'text-white/40 group-hover:text-white/70'
+                      }`}
+                    >
+                      {service.title}
+                      {service.highlight && (
+                        <span className="hidden rounded-full border border-blue-400/40 px-3 py-1 text-xs font-normal uppercase tracking-[0.15em] text-blue-300 sm:inline">
+                          {t('difference')}
+                        </span>
+                      )}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
+                        isOpen ? 'rotate-45 border-blue-400 bg-blue-500 text-white' : 'border-white/20 text-white/60'
+                      }`}
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75}>
+                        <path strokeLinecap="round" d="M12 5v14M5 12h14" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+
+                {/* Grid-rows trick animates height without measuring */}
+                <div
+                  id={panelId}
+                  role="region"
+                  className={`grid transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="grid gap-8 pb-10 lg:grid-cols-12 lg:pb-14">
+                      <p
+                        className={`text-xl leading-relaxed lg:col-span-6 lg:text-2xl ${
+                          service.highlight ? 'font-serif italic text-blue-300' : 'text-white/70'
+                        }`}
+                      >
+                        {service.description}
+                      </p>
+                      <div className="lg:col-span-5 lg:col-start-8">
+                        <p className="mb-4 text-xs uppercase tracking-[0.2em] text-white/40">{t('includes')}</p>
+                        <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                          {service.points.map((point) => (
+                            <li key={point} className="flex items-center gap-3 text-white/80">
+                              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+
+        {/* ---------- Reviews ---------- */}
+        <div className="mt-24 lg:mt-36">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs uppercase tracking-[0.2em] text-white/40">[ {t('reviewsLabel')} ]</p>
+            <p className="flex items-center gap-3 text-sm text-white/60">
+              <span aria-hidden="true" className="tracking-[0.15em] text-amber-400">
+                ★★★★★
+              </span>
+              5/5 · Google
             </p>
           </div>
-
-          {/* Services Grid - Clean minimal layout */}
-          <div ref={servicesRef} className="grid md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-12 lg:gap-y-16">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                data-service
-                className="group flex gap-5 items-start"
+          <div className="grid gap-4 md:grid-cols-3">
+            {reviews.map((review) => (
+              <figure
+                key={review.author}
+                data-rise
+                className="flex flex-col justify-between gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-colors duration-500 hover:border-white/25 hover:bg-white/[0.06]"
               >
-                {/* Icon */}
-                <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-                  {service.icon}
-                </div>
-
-                {/* Content */}
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-              </div>
+                <blockquote className="font-serif text-2xl italic leading-snug text-white lg:text-[1.75rem]">
+                  “{review.quote}”
+                </blockquote>
+                <figcaption className="flex items-end justify-between gap-4 text-sm">
+                  <span>
+                    <span className="block text-white">{review.author}</span>
+                    {review.company !== review.author && <span className="block text-white/50">{review.company}</span>}
+                  </span>
+                  <span className="text-xs uppercase tracking-[0.15em] text-white/40">{t('reviewsSource')}</span>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>

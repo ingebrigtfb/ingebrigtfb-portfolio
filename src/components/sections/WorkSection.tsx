@@ -13,7 +13,6 @@ if (typeof window !== 'undefined') {
 }
 
 const FEATURED_COUNT = 4
-const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function WorkSection({ projects }: { projects: Project[] }) {
   const t = useTranslations('work')
@@ -79,10 +78,8 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
       <div className="container mx-auto px-6 lg:px-8">
         {/* ---------- Header ---------- */}
         <div className="mb-10 flex items-center justify-between border-b border-gray-200 pb-6 text-xs uppercase tracking-[0.2em] text-gray-500 lg:mb-16">
-          <span>[ 02 — {t('sectionLabel')} ]</span>
-          <span className="tabular-nums">
-            {pad(displayed.length)} / {pad(projects.length)}
-          </span>
+          <span>[ {t('sectionLabel')} ]</span>
+          <span>Nordcode AS</span>
         </div>
 
         <div className="mb-16 flex flex-col gap-8 lg:mb-24 lg:flex-row lg:items-end lg:justify-between">
@@ -112,8 +109,8 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
               className="group inline-flex items-center gap-3 self-start rounded-full border border-gray-300 py-2 pl-5 pr-2 text-sm font-medium text-gray-950 transition-colors duration-300 hover:border-gray-950 lg:self-end"
             >
               {t('viewAll')}
-              <span className="rounded-full bg-gray-950 px-2.5 py-1 text-xs tabular-nums text-white">
-                {pad(projects.length)}
+              <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950 text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                →
               </span>
             </Link>
           </div>
@@ -135,8 +132,7 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
               >
                 {/* Info */}
                 <div className="flex flex-col justify-between gap-10 p-8 lg:col-span-5 lg:p-12">
-                  <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-white/50">
-                    <span className="tabular-nums">({pad(i + 1)})</span>
+                  <div className="flex items-center text-xs uppercase tracking-[0.2em] text-white/50">
                     <span className="flex items-center gap-2">
                       {project.category}
                       {project.nordcode && (

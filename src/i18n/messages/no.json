@@ -65,25 +65,78 @@
     "headingB": "arbeid"
   },
   "services": {
-    "title": "Tjenester",
-    "subtitle": "jeg utfører",
-    "description": "Jeg tilbyr omfattende utviklingstjenester for å hjelpe deg med å realisere dine digitale drømer.",
-    "frontend": {
-      "title": "Frontend Utvikling",
-      "description": "Skaper responsive, interaktive brukergrensesnitt med moderne rammeverk og beste praksis."
-    },
-    "backend": {
-      "title": "Backend Utvikling",
-      "description": "Bygger robuste server-side applikasjoner, APIer og databaseløsninger."
-    },
-    "fullstack": {
-      "title": "Full-Stack Løsninger",
-      "description": "Ende-til-ende utvikling fra konsept til deployment og vedlikehold."
-    },
-    "consulting": {
-      "title": "Teknisk Rådgivning",
-      "description": "Strategisk veiledning om teknologivalg, arkitektur og utviklingsprosesser."
-    }
+    "label": "Tjenester",
+    "headingA": "Fra første skisse",
+    "headingB": "til lenge etter lansering.",
+    "intro": "Ett team for design, utvikling og oppfølging — så du slipper å koordinere frilansere eller jage etter en utvikler.",
+    "includes": "Inkludert",
+    "items": [
+      {
+        "key": "websites",
+        "title": "Nettsider",
+        "description": "Raske, skreddersydde nettsider designet rundt merkevaren din — bygget for å laste raskt, rangere godt og gjøre besøkende til kunder.",
+        "points": [
+          "Design i Figma",
+          "Utvikling i Next.js og React",
+          "Responsivt og universelt utformet",
+          "Grunnleggende SEO"
+        ]
+      },
+      {
+        "key": "cms",
+        "title": "Publiseringsløsning",
+        "description": "Oppdater tekster, bilder og sider selv, uten å ringe en utvikler hver gang noe endres.",
+        "points": [
+          "Sanity eller WordPress",
+          "Opplæring for redaktører",
+          "Innhold på flere språk",
+          "Bilder og media"
+        ]
+      },
+      {
+        "key": "apps",
+        "title": "Webapper og systemer",
+        "description": "Adminverktøy, menyer, bookingflyter og integrasjoner tilpasset hvordan bedriften din faktisk jobber.",
+        "points": [
+          "Skreddersydde dashbord",
+          "Skjema og e-post",
+          "Databaser med Firebase",
+          "Integrasjoner mot tredjeparter"
+        ]
+      },
+      {
+        "key": "followup",
+        "title": "Oppfølging og drift",
+        "description": "Vi forsvinner ikke etter lansering. Du får oppdateringer, forbedringer og en direkte linje til de som bygget nettsiden din.",
+        "points": [
+          "Hosting og overvåking",
+          "Oppdateringer og sikkerhet",
+          "Løpende forbedringer",
+          "Én fast kontaktperson"
+        ],
+        "highlight": true
+      }
+    ],
+    "reviewsLabel": "Hva kundene sier",
+    "reviewsSource": "Google-anmeldelse",
+    "reviews": [
+      {
+        "quote": "Så utrolig fornøyd med både service og nettsiden — anbefales på det varmeste.",
+        "author": "Catharina Wolff",
+        "company": "Wolff Design"
+      },
+      {
+        "quote": "Vi er veldig fornøyd med utforming og oppfølging av vår nettside.",
+        "author": "Fotspor Film",
+        "company": "Fotspor Film"
+      },
+      {
+        "quote": "Svært fornøyd med nettside og kontinuerlig oppfølging.",
+        "author": "Work-Work Team",
+        "company": "Work Work AS"
+      }
+    ],
+    "difference": "Det som skiller oss"
   },
   "contact": {
     "title": "Kom i kontakt",

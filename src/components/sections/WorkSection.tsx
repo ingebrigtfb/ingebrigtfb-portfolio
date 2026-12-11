@@ -41,10 +41,10 @@ export default function WorkSection({ projects }: { projects: Project[] }) {
         const next = cards[i + 1]
         if (!next) return
         gsap.to(card.querySelector('[data-card-inner]'), {
-          scale: 0.92,
-          filter: 'brightness(0.6)',
+          // Only shrink once the next card is actually sliding over; never dim the card being read
+          scale: 0.95,
           ease: 'none',
-          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
+          scrollTrigger: { trigger: next, start: 'top 65%', end: 'top 15%', scrub: true },
         })
       })
     })

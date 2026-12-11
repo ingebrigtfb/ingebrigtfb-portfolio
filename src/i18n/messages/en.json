@@ -23,18 +23,28 @@
     "portraitAlt": "Portrait of Ingebrigt Furnes Bøe"
   },
   "about": {
-    "title": "About",
-    "subtitle": "Me",
     "description1": "Hi, I'm Ingebrigt, a frontend developer and co-founder of Nordcode AS. I studied frontend development at Noroff Fagskole in Bergen and have experience building modern web solutions, mostly on the frontend, but I also enjoy diving into backend when needed.",
     "description2": "Outside of code, I'm passionate about fitness and endurance sports, and I love spending time in nature. Whether it's running, swimming, or hiking, I'm always up for a challenge that clears the mind and gets the body moving.",
-    "passionateTitle": "Passionate",
-    "passionateSubtitle": "Creator",
-    "technicalTitle": "Technical",
-    "technicalSubtitle": "Expertise",
-    "experience": "Years of Experience",
-    "projects": "Projects Completed",
-    "clients": "Happy Clients",
-    "technologies": "Technologies"
+    "label": "About",
+    "statementLead": "I'm a developer and co-founder of Nordcode AS in Bergen. I design and build websites for businesses —",
+    "statementAccent": "and look after them long after launch,",
+    "statementTail": "so clients never have to chase a developer.",
+    "rolesLabel": "Roles",
+    "roles": [
+      "Co-founder & developer — Nordcode AS",
+      "Chairman of the board — Nordcode AS"
+    ],
+    "educationLabel": "Education",
+    "education": "Frontend development — Noroff Fagskole, Bergen",
+    "photoCaption": "Off the clock: running, swimming, hiking — and the odd trout.",
+    "photoAlt": "Ingebrigt holding a trout in a boat on a Norwegian lake",
+    "toolboxLabel": "Toolbox",
+    "numbersLabel": "In numbers",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Tools"
+    }
   },
   "work": {
     "title": "Recent Work",

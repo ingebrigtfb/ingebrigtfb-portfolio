@@ -23,18 +23,28 @@
     "portraitAlt": "Portrett av Ingebrigt Furnes Bøe"
   },
   "about": {
-    "title": "Om",
-    "subtitle": "Meg",
     "description1": "Hei, jeg er Ingebrigt, en frontend-utvikler og medgründer av Nordcode AS. Jeg studerte frontend-utvikling på Noroff Fagskole i Bergen og har erfaring med å bygge moderne webløsninger, hovedsakelig på frontend, men jeg liker også å dykke ned i backend når det trengs.",
     "description2": "Utenom koding er jeg lidenskapelig opptatt av trening og utholdenhetssport, og jeg elsker å tilbringe tid i naturen. Enten det er løping, svømming eller fotturer, jeg er alltid klar for en utfordring som rydder tankene og får kroppen i bevegelse.",
-    "passionateTitle": "Lidenskapelig",
-    "passionateSubtitle": "utvikler",
-    "technicalTitle": "Teknisk",
-    "technicalSubtitle": "Ekspertise",
-    "experience": "År med Erfaring",
-    "projects": "Fullførte Prosjekter",
-    "clients": "Fornøyde Kunder",
-    "technologies": "Teknologier"
+    "label": "Om meg",
+    "statementLead": "Jeg er utvikler og medgründer av Nordcode AS i Bergen. Jeg designer og bygger nettsider for bedrifter —",
+    "statementAccent": "og tar vare på dem lenge etter lansering,",
+    "statementTail": "så kundene slipper å jage etter en utvikler.",
+    "rolesLabel": "Roller",
+    "roles": [
+      "Medgründer og utvikler — Nordcode AS",
+      "Styreleder — Nordcode AS"
+    ],
+    "educationLabel": "Utdanning",
+    "education": "Frontend-utvikling — Noroff Fagskole, Bergen",
+    "photoCaption": "Fri: løping, svømming, fjellturer — og en og annen ørret.",
+    "photoAlt": "Ingebrigt holder en ørret i en båt på et norsk vann",
+    "toolboxLabel": "Verktøykasse",
+    "numbersLabel": "I tall",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Verktøy"
+    }
   },
   "work": {
     "title": "Nylig utført",

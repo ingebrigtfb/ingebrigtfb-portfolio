@@ -16,231 +16,198 @@ interface AboutSectionProps {
   technicalExpertise: TechnicalExpertise[]
 }
 
+const CATEGORY_ORDER = ['frontend', 'backend', 'tools']
+
+/** Splits text into word spans so the statement can be revealed word by word on scroll. */
+function Words({ text, className = '' }: { text: string; className?: string }) {
+  return (
+    <>
+      {text.split(' ').map((word, i) => (
+        <span key={i} data-word className={`inline-block ${className}`}>
+          {word}&nbsp;
+        </span>
+      ))}
+    </>
+  )
+}
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 export default function AboutSection({ aboutContent, technicalExpertise }: AboutSectionProps) {
   const t = useTranslations('about')
-
   const sectionRef = useRef<HTMLElement>(null)
+  const statementRef = useRef<HTMLParagraphElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const statsRef = useRef<HTMLDivElement>(null)
-  const skillsRef = useRef<HTMLDivElement>(null)
+
+  const stats = (aboutContent?.statistics ?? []).map((s) => ({ value: s.value.trim(), label: capitalize(s.label.trim()) }))
+  const toolbox = [...technicalExpertise].sort(
+    (a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)
+  )
+  const roles = t.raw('roles') as string[]
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const ctx = gsap.context(() => {
-      // Photo animation
-      if (photoRef.current) {
-        gsap.fromTo(
-          photoRef.current,
-          { opacity: 0, x: -50 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: photoRef.current,
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        )
-      }
+      // Statement: words light up as you scroll through it
+      gsap.fromTo(
+        '[data-word]',
+        { opacity: 0.12 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.1,
+          scrollTrigger: { trigger: statementRef.current, start: 'top 80%', end: 'bottom 45%', scrub: true },
+        }
+      )
 
-      // Content animation
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current,
-          { opacity: 0, x: 50 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: contentRef.current,
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        )
-      }
+      // Photo: unmasks upward, image counter-scrolls inside the frame
+      gsap.fromTo(
+        photoRef.current,
+        { clipPath: 'inset(100% 0% 0% 0% round 1.5rem)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 1.5rem)',
+          duration: 1.4,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: photoRef.current, start: 'top 85%', once: true },
+        }
+      )
+      gsap.fromTo(
+        '[data-photo-img]',
+        { yPercent: -8 },
+        {
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: { trigger: photoRef.current, start: 'top bottom', end: 'bottom top', scrub: true },
+        }
+      )
 
-      // Stats animation with counter
-      if (statsRef.current) {
-        const statNumbers = statsRef.current.querySelectorAll('[data-stat]')
-        statNumbers.forEach((stat) => {
-          const endValue = parseInt(stat.getAttribute('data-stat') || '0', 10)
-          const counter = { value: 0 }
-
-          gsap.to(counter, {
-            value: endValue,
-            duration: 2,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: stat,
-              start: 'top 85%',
-              once: true,
-            },
-            onUpdate: () => {
-              stat.textContent = Math.round(counter.value) + '+'
-            },
-          })
+      // Everything else: simple rise
+      gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 40,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         })
-      }
-
-      // Skills stagger animation
-      if (skillsRef.current) {
-        const skillTags = skillsRef.current.querySelectorAll('[data-skill]')
-        gsap.fromTo(
-          skillTags,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            stagger: 0.05,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: skillsRef.current,
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        )
-      }
+      })
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
-  const getCategoryLabel = (category: string) => {
-    switch (category) {
-      case 'frontend':
-        return 'Frontend'
-      case 'backend':
-        return 'Backend'
-      case 'tools':
-        return 'Tools & DevOps'
-      default:
-        return category.charAt(0).toUpperCase() + category.slice(1)
-    }
-  }
-
-  // Default statistics if none from CMS
-  const defaultStats = [
-    { value: '2', label: t('experience') },
-    { value: '15', label: t('projects') },
-    { value: '5', label: t('clients') },
-    { value: '10', label: t('technologies') },
-  ]
-
-  const stats = aboutContent?.statistics?.length
-    ? aboutContent.statistics.map((s) => ({ value: s.value.replace('+', ''), label: s.label }))
-    : defaultStats
-
   return (
-    <section ref={sectionRef} id="about" className="py-24 lg:py-32 bg-white">
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16 lg:mb-20">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              {t('title')}{' '}
-              <span className="text-blue-600">{t('subtitle')}</span>
-            </h2>
-            <div className="w-16 h-1 bg-blue-600 mx-auto rounded-full" />
-          </div>
+    <section ref={sectionRef} id="about" className="relative overflow-hidden bg-gray-950 py-24 text-white lg:py-40">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-1/3 h-[60vh] w-[60vh] rounded-full bg-blue-600/20 blur-[140px]"
+      />
 
-          {/* Main Content Grid */}
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-20">
-            {/* Photo Column */}
-            <div ref={photoRef} className="relative">
-              <div className="relative aspect-[4/5] max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden">
-                {/* Duotone effect container */}
-                <div className="duotone w-full h-full">
-                  <Image
-                    src="/ingebrigt2.png"
-                    alt="Ingebrigt Furnes Bøe"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 400px"
-                  />
-                </div>
+      <div className="container relative mx-auto px-6 lg:px-8">
+        {/* ---------- Label ---------- */}
+        <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-6 text-xs uppercase tracking-[0.2em] text-white/50 lg:mb-16">
+          <span>[ 01 — {t('label')} ]</span>
+          <span>Ingebrigt Furnes Bøe</span>
+        </div>
+
+        {/* ---------- Statement ---------- */}
+        <h2 className="sr-only">{t('label')}</h2>
+        <p
+          ref={statementRef}
+          className="max-w-6xl text-[clamp(1.9rem,4.4vw,4.6rem)] font-medium leading-[1.05] tracking-[-0.035em]"
+        >
+          <Words text={t('statementLead')} />
+          <Words text={t('statementAccent')} className="font-serif font-normal italic tracking-[-0.01em] text-blue-400" />
+          <Words text={t('statementTail')} />
+        </p>
+
+        {/* ---------- Photo + bio ---------- */}
+        <div className="mt-20 grid gap-12 lg:mt-32 lg:grid-cols-12 lg:gap-16">
+          <figure className="lg:col-span-5">
+            <div ref={photoRef} className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5">
+              <div data-photo-img className="absolute inset-[-8%]">
+                <Image
+                  src="/ingebrigt1.JPG"
+                  alt={t('photoAlt')}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-[50%_12%]"
+                />
               </div>
-              {/* Decorative element */}
-              
+            </div>
+            <figcaption className="mt-4 font-serif text-lg italic text-white/60">{t('photoCaption')}</figcaption>
+          </figure>
+
+          <div className="flex flex-col gap-14 lg:col-span-6 lg:col-start-7 lg:pt-6">
+            <div data-rise className="space-y-6 text-lg leading-relaxed text-white/70 lg:text-xl">
+              <p>{aboutContent?.description1 || t('description1')}</p>
+              <p>{aboutContent?.description2 || t('description2')}</p>
             </div>
 
-            {/* Text Column */}
-            <div ref={contentRef} className="space-y-8">
+            <dl data-rise className="grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-2">
               <div>
-                <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
-                  {aboutContent?.passionateTitle || t('passionateTitle')}{' '}
-                  <span className="text-blue-600">
-                    {aboutContent?.passionateSubtitle || t('passionateSubtitle')}
-                  </span>
-                </h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-4">
-                  {aboutContent?.description1 || t('description1')}
-                </p>
-                <p className="text-gray-600 text-lg leading-relaxed">
-                  {aboutContent?.description2 || t('description2')}
-                </p>
-              </div>
-
-              {/* Statistics */}
-              <div ref={statsRef} className="grid grid-cols-2 gap-6">
-                {stats.map((stat, index) => (
-                      <div key={index} className="border-l-2 border-blue-600 pl-4">
-                        <div
-                          data-stat={stat.value}
-                          className="text-3xl lg:text-4xl font-bold text-gray-900"
-                        >
-                          {stat.value}+
-                        </div>
-                        <div className="text-gray-500 text-sm">{stat.label}</div>
-                      </div>
-                    ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Skills Section */}
-          <div ref={skillsRef} className="pt-12 border-t border-gray-100">
-            <h3 className="text-xl font-bold text-gray-900 mb-8 text-center">
-              {t('technicalTitle')}{' '}
-              <span className="text-blue-600">{t('technicalSubtitle')}</span>
-            </h3>
-
-            {technicalExpertise.length > 0 ? (
-              <div className="space-y-8">
-                {technicalExpertise.map((category) => (
-                  <div key={category._id}>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 text-center">
-                      {getCategoryLabel(category.category)}
-                    </h4>
-                    <div className="flex flex-wrap justify-center gap-2">
-                      {category.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          data-skill
-                          className="px-4 py-2 bg-gray-50 text-gray-700 rounded-full text-sm font-medium border border-gray-100 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <dt className="mb-3 text-xs uppercase tracking-[0.2em] text-white/40">{t('rolesLabel')}</dt>
+                {roles.map((role) => (
+                  <dd key={role} className="text-white">
+                    {role}
+                  </dd>
                 ))}
               </div>
-            ) : (
-              <p className="text-gray-400 text-center">No technical expertise data available.</p>
+              <div>
+                <dt className="mb-3 text-xs uppercase tracking-[0.2em] text-white/40">{t('educationLabel')}</dt>
+                <dd className="text-white">{t('education')}</dd>
+              </div>
+            </dl>
+
+            {/* Numbers (editable in Sanity) */}
+            {stats.length > 0 && (
+              <div data-rise>
+                <p className="mb-6 text-xs uppercase tracking-[0.2em] text-white/40">{t('numbersLabel')}</p>
+                <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
+                  {stats.map((stat) => (
+                    <div key={stat.label} className="flex flex-col-reverse gap-2 bg-gray-950 p-6">
+                      <dt className="text-sm text-white/60">{stat.label}</dt>
+                      <dd className="font-serif text-6xl italic leading-none lg:text-7xl">{stat.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             )}
           </div>
         </div>
+
+        {/* ---------- Toolbox ---------- */}
+        {toolbox.length > 0 && (
+          <div className="mt-24 lg:mt-36">
+            <p className="mb-6 text-xs uppercase tracking-[0.2em] text-white/40">[ {t('toolboxLabel')} ]</p>
+            <ul>
+              {toolbox.map((group) => (
+                <li
+                  key={group._id}
+                  data-rise
+                  className="grid gap-3 border-t border-white/10 py-8 last:border-b lg:grid-cols-12 lg:items-baseline"
+                >
+                  <span className="text-sm uppercase tracking-[0.2em] text-white/40 lg:col-span-2">
+                    {t.has(`categories.${group.category}`) ? t(`categories.${group.category}`) : capitalize(group.category)}
+                  </span>
+                  <span className="text-[clamp(1.6rem,3.4vw,3.2rem)] font-medium leading-tight tracking-[-0.03em] lg:col-span-10">
+                    {group.skills.map((skill, i) => (
+                      <span key={skill}>
+                        <span className="transition-colors duration-300 hover:text-blue-400">{skill.trim()}</span>
+                        {i < group.skills.length - 1 && (
+                          <span aria-hidden="true" className="mx-3 font-serif font-normal italic text-white/25">
+                            /
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )
